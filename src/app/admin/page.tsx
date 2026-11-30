@@ -27,6 +27,11 @@ import {
   Loader2,
   Plus,
   Calendar,
+  Church,
+  CalendarDays,
+  Trash2,
+  Eye,
+  EyeOff,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -583,21 +588,26 @@ export default function AdminPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-5">
+      <div className="space-y-2">
+        <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Escalas</h2>
+        <p className="text-[15px] text-[var(--muted-foreground)]">Gere, publique e exporte as escalas do louvor.</p>
+      </div>
+
       {/* Sub-tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        <Link href="/admin" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        <Link href="/admin" className="shrink-0 flex items-center px-4 min-h-[44px] rounded-full text-sm font-bold bg-[#5EE6C0] text-[#0B1220]">
           Escalas
         </Link>
-        <Link href="/admin/membros" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
+        <Link href="/admin/membros" className="shrink-0 flex items-center px-4 min-h-[44px] rounded-full text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Membros
         </Link>
-        <Link href="/admin/musicas" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
+        <Link href="/admin/musicas" className="shrink-0 flex items-center px-4 min-h-[44px] rounded-full text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Músicas
         </Link>
-        <Link href="/admin/minha-escala" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
+        <Link href="/admin/minha-escala" className="shrink-0 flex items-center px-4 min-h-[44px] rounded-full text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Minha Escala
         </Link>
-        <Link href="/admin/mensagens" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
+        <Link href="/admin/mensagens" className="shrink-0 flex items-center px-4 min-h-[44px] rounded-full text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           💬 Mensagens
         </Link>
       </div>
@@ -606,16 +616,16 @@ export default function AdminPage() {
       <div className="flex items-center justify-between">
         <button
           onClick={() => setCurrentDate(subMonths(currentDate, 1))}
-          className="p-2 rounded-lg bg-[var(--accent)] active:bg-[var(--border)]"
+          className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] active:scale-95 transition"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h2 className="text-lg font-bold capitalize">
+        <h2 className="text-xl font-bold capitalize">
           {format(currentDate, 'MMMM yyyy', { locale: ptBR })}
         </h2>
         <button
           onClick={() => setCurrentDate(addMonths(currentDate, 1))}
-          className="p-2 rounded-lg bg-[var(--accent)] active:bg-[var(--border)]"
+          className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] active:scale-95 transition"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -624,15 +634,15 @@ export default function AdminPage() {
       {/* Calendar compact + Actions */}
       <div className="flex flex-col lg:flex-row gap-4">
         {/* Mini Calendar */}
-        <div className="card p-3 lg:w-64 shrink-0">
+        <div className="card p-3! lg:w-72 shrink-0">
           <div className="grid grid-cols-7 mb-1">
             {weekDays.map((day, i) => (
-              <div key={i} className="text-center text-[10px] font-medium text-[var(--muted-foreground)] py-0.5">
+              <div key={i} className="text-center text-xs font-semibold text-[var(--muted-foreground)] py-1">
                 {day}
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-0.5">
+          <div className="grid grid-cols-7 gap-1">
             {calendarDays.map((day) => {
               const inMonth = isSameMonth(day, currentDate)
               const eventOnDay = hasEvent(day)
@@ -645,24 +655,24 @@ export default function AdminPage() {
                   onClick={() => toggleDate(day)}
                   disabled={!inMonth}
                   className={`
-                    relative py-1 flex flex-col items-center justify-center rounded text-xs transition-all
+                    relative aspect-square flex flex-col items-center justify-center rounded-xl text-sm font-semibold transition-all active:scale-95
                     ${!inMonth ? 'opacity-20 cursor-default' : 'cursor-pointer'}
                     ${selected ? 'bg-[#5EE6C0] text-[#0B1220] font-bold' : ''}
-                    ${!selected && today ? 'ring-1 ring-white/50' : ''}
+                    ${!selected && today ? 'ring-1 ring-[#5EE6C0]/60' : ''}
                     ${!selected && eventOnDay ? 'bg-[#5EE6C0]/15' : ''}
                     ${!selected && !eventOnDay && inMonth ? 'hover:bg-[var(--accent)]' : ''}
                   `}
                 >
                   <span>{format(day, 'd')}</span>
-                  {eventOnDay && <div className="absolute bottom-0 w-1 h-1 rounded-full bg-[#5EE6C0]" />}
+                  {eventOnDay && <div className={`absolute bottom-1 w-1.5 h-1.5 rounded-full ${selected ? 'bg-[#0B1220]' : 'bg-[#5EE6C0]'}`} />}
                 </button>
               )
             })}
           </div>
           {selectedDates.length > 0 && (
             <div className="mt-2 pt-2 border-t border-[var(--border)] flex justify-between items-center">
-              <span className="text-[10px] text-[var(--muted-foreground)]">{selectedDates.length} dias</span>
-              <button onClick={() => setSelectedDates([])} className="text-[10px] text-red-400">Limpar</button>
+              <span className="text-xs text-[var(--muted-foreground)]">{selectedDates.length} dias selecionados</span>
+              <button onClick={() => setSelectedDates([])} className="text-xs font-semibold text-[#F87171] px-2 py-1">Limpar</button>
             </div>
           )}
         </div>
@@ -674,10 +684,10 @@ export default function AdminPage() {
             <button
               onClick={handleGerarEscala}
               disabled={selectedDates.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-6 rounded-2xl disabled:opacity-40 hover:border-[#5EE6C0] hover:shadow-[0_0_12px_rgba(94,230,192,0.15)] transition-all"
+              className="flex flex-col items-center justify-center gap-2 bg-[#5EE6C0] text-[#0B1220] py-6 rounded-2xl disabled:opacity-40 hover:bg-[#4CD4AE] shadow-[0_4px_0_#3FB894] active:translate-y-0.5 active:shadow-none transition-all"
             >
-              <Plus className="w-6 h-6 text-[#5EE6C0]" />
-              <span className="text-sm font-semibold">GERAR ESCALA</span>
+              <Plus className="w-6 h-6" />
+              <span className="text-sm font-bold">Gerar escala</span>
             </button>
             <button
               onClick={async () => {
@@ -702,11 +712,11 @@ export default function AdminPage() {
               className={`flex flex-col items-center justify-center gap-2 py-6 rounded-2xl transition-all ${
                 isPublished
                   ? 'bg-[var(--card)] border border-[#F87171]/40 hover:border-[#F87171] text-[#F87171]'
-                  : 'bg-[var(--card)] border border-[#2ea043]/40 hover:border-[#2ea043] text-[#3fb950]'
+                  : 'bg-[var(--card)] border border-[#34D399]/40 hover:border-[#34D399] text-[#34D399]'
               }`}
             >
-              <span className="text-xl">{isPublished ? '👁️‍🗨️' : '✓'}</span>
-              <span className="text-sm font-semibold">{isPublished ? 'OCULTAR' : 'PUBLICAR'}</span>
+              {isPublished ? <EyeOff className="w-6 h-6" /> : <Eye className="w-6 h-6" />}
+              <span className="text-sm font-bold">{isPublished ? 'Ocultar' : 'Publicar'}</span>
             </button>
           </div>
           {/* Secondary actions */}
@@ -740,7 +750,7 @@ export default function AdminPage() {
               }}
               className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#F87171]/50 transition-colors"
             >
-              <span className="text-lg">🗑</span>
+              <Trash2 className="w-5 h-5 text-[#F87171]" />
               <span className="text-xs font-medium text-[var(--muted-foreground)]">Excluir</span>
             </button>
           </div>
@@ -749,17 +759,17 @@ export default function AdminPage() {
             <button
               onClick={exportMonthPDF}
               disabled={events.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-red-400/50 transition-colors disabled:opacity-40"
+              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#5EE6C0]/50 transition-colors disabled:opacity-40"
             >
-              <FileDown className="w-5 h-5 text-red-400" />
+              <FileDown className="w-5 h-5 text-[#5EE6C0]" />
               <span className="text-xs font-medium text-[var(--muted-foreground)]">Exportar PDF</span>
             </button>
             <button
               onClick={exportMonthExcel}
               disabled={events.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-green-400/50 transition-colors disabled:opacity-40"
+              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#5EE6C0]/50 transition-colors disabled:opacity-40"
             >
-              <FileSpreadsheet className="w-5 h-5 text-green-400" />
+              <FileSpreadsheet className="w-5 h-5 text-[#5EE6C0]" />
               <span className="text-xs font-medium text-[var(--muted-foreground)]">Exportar Excel</span>
             </button>
           </div>
@@ -769,31 +779,31 @@ export default function AdminPage() {
       {/* === VIEW TOGGLE === */}
       <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 grid grid-cols-3 gap-1" style={{ marginTop: '32px' }}>
         <button
-          onClick={() => setView('mensal')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
-        >
-          Mensal
-        </button>
-        <button
           onClick={() => setView('semanal')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`min-h-[48px] rounded-xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           Semanal
         </button>
         <button
-          onClick={() => setView('pessoa')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'pessoa' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          onClick={() => setView('mensal')}
+          className={`min-h-[48px] rounded-xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
-          Pessoa
+          Mensal
+        </button>
+        <button
+          onClick={() => setView('pessoa')}
+          className={`min-h-[48px] rounded-xl text-sm font-semibold transition-all ${view === 'pessoa' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+        >
+          Por pessoa
         </button>
       </div>
       {view === 'semanal' && (
         <div className="flex items-center justify-center gap-4 mt-3">
-          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="p-4 rounded-2xl bg-[#1A2540] border border-[#25324A]">
+          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] active:scale-95 transition">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <span className="text-base font-semibold">Semana {currentWeek}</span>
-          <button onClick={() => setCurrentWeek(w => w + 1)} className="p-4 rounded-2xl bg-[#1A2540] border border-[#25324A]">
+          <span className="text-lg font-semibold min-w-[110px] text-center">Semana {currentWeek}</span>
+          <button onClick={() => setCurrentWeek(w => w + 1)} className="w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] active:scale-95 transition">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
@@ -803,9 +813,9 @@ export default function AdminPage() {
         <div className="flex justify-center mt-2">
           <button
             onClick={() => exportWeekPDF(events.filter(e => e.week_number === currentWeek), currentWeek, currentDate)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-medium hover:bg-red-500/20 transition-colors"
+            className="flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold hover:border-[#5EE6C0] transition-colors"
           >
-            <FileDown className="w-4 h-4" /> Exportar Semana (PDF)
+            <FileDown className="w-4 h-4 text-[#5EE6C0]" /> Exportar semana (PDF)
           </button>
         </div>
       )}
@@ -1105,11 +1115,16 @@ function WeeklyView({ events, members, onUpdateAssignment }: {
         return (
           <div key={event.id} className="card space-y-4">
             {/* Header */}
-            <div className="text-center border-b border-[var(--border)] pb-3">
-              <span className="text-xs text-[var(--muted-foreground)] capitalize">
-                {event.day_of_week}, {event.event_date.slice(8, 10)}/{event.event_date.slice(5, 7)}
-              </span>
-              <h3 className="text-lg font-bold text-green-400">{event.scale_type?.name || '-'}</h3>
+            <div className="flex items-center gap-4 border-b border-[var(--border)] pb-4">
+              <div className="w-14 h-14 shrink-0 rounded-2xl border border-[var(--border)] flex items-center justify-center text-[#5EE6C0]">
+                <Church className="w-7 h-7" strokeWidth={1.4} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-xl font-bold leading-tight">{event.scale_type?.name || '-'}</h3>
+                <p className="pt-1 flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] capitalize">
+                  <CalendarDays className="w-4 h-4" /> {event.day_of_week}, {event.event_date.slice(8, 10)}/{event.event_date.slice(5, 7)}
+                </p>
+              </div>
             </div>
 
             {/* Vocais always visible */}
@@ -1137,7 +1152,7 @@ function WeeklyView({ events, members, onUpdateAssignment }: {
                 <tbody>
                   {songs.map(song => (
                     <tr key={song.id} className="border-b border-[var(--border)]/30">
-                      <td className="py-2.5 px-2 text-center font-bold">{song.order_num}</td>
+                      <td className="py-2.5 px-2 text-center font-bold text-[#A78BFA]">{song.order_num}</td>
                       <td className="py-2.5 px-2 font-medium">{song.title}</td>
                       <td className="py-2.5 px-2 text-[var(--muted-foreground)]">{song.version || '-'}</td>
                       <td className="py-2.5 px-2 font-medium">{song.minister || '-'}</td>

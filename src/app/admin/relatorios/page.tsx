@@ -137,12 +137,12 @@ export default function RelatoriosPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-3 mb-2">
-        <Link href="/admin" className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
+        <Link href="/admin" className="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h2 className="text-xl font-bold">Relatórios</h2>
-          <p className="text-sm text-[var(--muted-foreground)] mt-1">Visão geral dos membros</p>
+          <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Relatórios</h2>
+          <p className="text-[15px] text-[var(--muted-foreground)] mt-1">Visão geral dos membros</p>
         </div>
       </div>
 
@@ -167,10 +167,10 @@ export default function RelatoriosPage() {
       <>
       {/* Export buttons */}
       <div className="flex gap-2 justify-end">
-        <button onClick={exportVisaoExcel} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-medium hover:bg-green-500/20">
+        <button onClick={exportVisaoExcel} className="flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[#5EE6C0]">
           <FileSpreadsheet className="w-4 h-4" /> Excel
         </button>
-        <button onClick={exportVisaoPDF} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium hover:bg-red-500/20">
+        <button onClick={exportVisaoPDF} className="flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[#5EE6C0]">
           <FileDown className="w-4 h-4" /> PDF
         </button>
       </div>
@@ -178,11 +178,11 @@ export default function RelatoriosPage() {
       {/* Resumo Geral */}
       <div className="grid grid-cols-2 gap-3">
         <div className="card text-center py-5">
-          <p className="text-3xl font-bold text-[#5EE6C0]">{data.totalUnique}</p>
+          <p className="text-4xl font-extrabold text-[#5EE6C0]">{data.totalUnique}</p>
           <p className="text-xs text-[var(--muted-foreground)] mt-1">Total de Membros</p>
         </div>
         <div className="card text-center py-5">
-          <p className="text-3xl font-bold text-green-400">{data.multiArea.length}</p>
+          <p className="text-4xl font-extrabold text-[#34D399]">{data.multiArea.length}</p>
           <p className="text-xs text-[var(--muted-foreground)] mt-1">Servem em +1 área</p>
         </div>
       </div>

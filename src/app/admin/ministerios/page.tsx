@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Search, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 
 interface Ministry {
@@ -61,6 +61,7 @@ const GROUP_ORDER = ['Integração', 'Culto', 'Esporte', 'Comunidade', 'Espiritu
 export default function MinisteriosPage() {
   const [ministries, setMinistries] = useState<Ministry[]>([])
   const [loading, setLoading] = useState(true)
+  const [query, setQuery] = useState('')
 
   useEffect(() => { loadMinistries() }, [])
 
@@ -99,69 +100,55 @@ export default function MinisteriosPage() {
     .map(g => groupMap[g])
     .filter(g => g.length > 0)
 
+  const q = query.trim().toLowerCase()
   const allGroups = [...groups, ...extraGroups]
+    .map(items => items.filter(m => m.name.toLowerCase().includes(q)))
+    .filter(items => items.length > 0)
 
   return (
-    <div className="flex flex-col items-center px-3 pb-8">
+    <div className="max-w-xl mx-auto flex flex-col gap-5 pb-8">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Ministérios</h2>
+        <p className="text-[15px] text-[var(--muted-foreground)]">Diretório de todos os ministérios da igreja.</p>
+      </div>
+
       {/* Sub-tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-3 w-full max-w-[360px]">
-        <Link href="/admin/ministerios" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1">
+        <Link href="/admin/ministerios" className="flex min-h-[48px] items-center justify-center rounded-xl font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
           Ministérios
         </Link>
-        <Link href="/admin/formulario" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
+        <Link href="/admin/formulario" className="flex min-h-[48px] items-center justify-center rounded-xl font-semibold text-[var(--foreground)] hover:bg-[var(--accent)]">
           Formulário
         </Link>
       </div>
 
-      <div className="text-center pt-2">
-        <h2 className="text-lg font-bold">Ministérios</h2>
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--muted-foreground)]" />
+        <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar ministério..." style={{ paddingLeft: 48 }} />
       </div>
 
       {allGroups.map((items, idx) => (
-        <div
-          key={idx}
-          className="w-[85%] max-w-[360px] rounded-[32px] p-6 flex flex-wrap items-center justify-center content-center gap-5 relative overflow-hidden"
-          style={{ background: 'rgba(255, 255, 255, 0.04)', backdropFilter: 'blur(12px)', marginBottom: '30px', minHeight: '200px' }}
-        >
-          {/* Animated flowing border */}
-          <div className="absolute inset-0 rounded-[32px] animate-spin-slow" style={{
-            background: 'conic-gradient(from 0deg, transparent 0%, rgba(94,230,192,0.4) 10%, transparent 20%, rgba(94,230,192,0.2) 40%, transparent 50%, rgba(94,230,192,0.4) 70%, transparent 80%)',
-            mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            maskComposite: 'xor',
-            WebkitMaskComposite: 'xor',
-            padding: '1.5px',
-          }} />
-          {/* Inner background */}
-          <div className="absolute inset-[1.5px] rounded-[31px] bg-[#0F1829]/90" />
-
-          {/* Icons */}
-          <div className="relative z-10 flex flex-wrap items-center justify-center content-center gap-5">
-            {items.map(m => (
-              <Link
-                key={m.id}
-                href={m.slug === 'louvor' ? '/admin' : `/admin/ministerios/${m.slug}`}
-                className="flex flex-col items-center gap-2 active:scale-90 transition-transform"
-              >
-                <div className="relative w-[88px] h-[88px] rounded-[18px] flex items-center justify-center group">
-                  {/* Glow border */}
-                  <div className="absolute inset-0 rounded-[18px] opacity-60 group-hover:opacity-100 transition-opacity animate-pulse-glow" style={{
-                    background: 'linear-gradient(135deg, rgba(94,230,192,0.3), rgba(94,230,192,0.1), rgba(94,230,192,0.3))',
-                    boxShadow: '0 0 12px rgba(94,230,192,0.15), inset 0 0 12px rgba(94,230,192,0.05)',
-                  }} />
-                  <div className="absolute inset-[1px] rounded-[17px] bg-[#1A2540] flex items-center justify-center">
-                    <img
-                      src={m.slug === 'louvor' ? getMinistryIcon3D('louvor') : getMinistryIcon3D(m.slug)}
-                      alt={m.name}
-                      className="w-[52px] h-[52px] object-contain"
-                    />
-                  </div>
-                </div>
-                <span className="text-[11px] text-center leading-tight font-medium w-[88px] break-words">{m.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <section key={idx} className="flex flex-col gap-3">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--muted-foreground)]">{items[0].group_name || 'Outros'}</h3>
+          {items.map(m => (
+            <Link
+              key={m.id}
+              href={m.slug === 'louvor' ? '/admin' : `/admin/ministerios/${m.slug}`}
+              className="card p-4! flex items-center gap-4 active:scale-[0.98] transition"
+            >
+              <div className="w-14 h-14 shrink-0 rounded-xl bg-[#5EE6C0]/10 flex items-center justify-center">
+                <img src={getMinistryIcon3D(m.slug)} alt="" className="w-9 h-9 object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-lg font-bold leading-tight">{m.name}</p>
+                {m.leader_name && <p className="text-sm text-[var(--muted-foreground)] truncate">Líder: {m.leader_name}</p>}
+              </div>
+              <ChevronRight className="w-6 h-6 shrink-0 text-[var(--muted-foreground)]" />
+            </Link>
+          ))}
+        </section>
       ))}
+      {allGroups.length === 0 && <p className="text-center text-sm text-[var(--muted-foreground)] py-6">Nenhum ministério encontrado.</p>}
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Loader2, LogOut, Tag, CalendarOff, Guitar, Users, Edit2, ImagePlus } from 'lucide-react'
+import { Loader2, LogOut, Tag, CalendarOff, Guitar, Users, Edit2, ImagePlus, Music, ChevronRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
@@ -30,23 +30,26 @@ export default function ConfigPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-10">
-      <h2 className="text-xl font-bold">Configurações</h2>
+      <div className="space-y-2">
+        <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Configurações</h2>
+        <p className="text-[15px] text-[var(--muted-foreground)]">Funções, permissões, louvor e personalização.</p>
+      </div>
 
       {/* ========== FUNÇÕES ========== */}
-      <section className="space-y-4">
-        <Link
-          href="/admin/funcoes"
-          className="card flex items-center justify-between hover:border-[#5EE6C0] transition-colors"
-        >
-          <div className="flex items-center gap-3">
-            <Tag className="w-5 h-5 text-[#5EE6C0]" />
-            <div>
-              <p className="text-sm font-medium">Funções (Cargos)</p>
-              <p className="text-xs text-[var(--muted-foreground)]">Pastor, Ministro, Membro...</p>
+      <section className="card p-0! overflow-hidden">
+        {[
+          { href: '/admin/funcoes', Icon: Tag, title: 'Funções (Cargos)', desc: 'Pastor, Ministro, Membro...' },
+          { href: '/admin/config/louvor', Icon: Music, title: 'Louvor', desc: 'Tipos de escala, escala por membro, mensagens' },
+        ].map(({ href, Icon, title, desc }, i) => (
+          <Link key={href} href={href} className={`flex min-h-[72px] items-center gap-4 px-5 py-3 hover:bg-white/5 transition-colors ${i ? 'border-t border-[var(--border)]' : ''}`}>
+            <span className="w-11 h-11 shrink-0 rounded-xl bg-[#5EE6C0]/10 flex items-center justify-center"><Icon className="w-5 h-5 text-[#5EE6C0]" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">{title}</p>
+              <p className="text-sm text-[var(--muted-foreground)] truncate">{desc}</p>
             </div>
-          </div>
-          <span className="text-xs text-[var(--muted-foreground)]">→</span>
-        </Link>
+            <ChevronRight className="w-5 h-5 shrink-0 text-[var(--muted-foreground)]" />
+          </Link>
+        ))}
       </section>
 
       {/* ========== PERMISSÕES ESCALAS GERAIS ========== */}

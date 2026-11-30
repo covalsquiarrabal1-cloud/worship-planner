@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { format, startOfMonth, endOfMonth, addMonths, subMonths } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
-import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Loader2, Search } from 'lucide-react'
 import { getMinistryIcon3D } from '@/lib/ministry-icons'
 
 interface Ministry {
@@ -33,6 +33,7 @@ export default function EscalasMinisteriosAdminPage() {
   const [loadingEvents, setLoadingEvents] = useState(false)
   const [bgImage, setBgImage] = useState<string | null>(null)
   const [ministriesWithSchedule, setMinistriesWithSchedule] = useState<Set<string>>(new Set())
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     loadMinistries()
@@ -118,146 +119,70 @@ export default function EscalasMinisteriosAdminPage() {
 
   const selectedMinistryData = ministries.find(m => m.id === selectedMinistry)
 
+  // Flat list in group order, filtered by the search box
+  const groupRank = (g: string | null) => { const i = GROUP_ORDER.indexOf(g || 'Outros'); return i === -1 ? GROUP_ORDER.length : i }
+  const visibleMinistries = [...ministries]
+    .sort((a, b) => groupRank(a.group_name) - groupRank(b.group_name))
+    .filter(m => m.name.toLowerCase().includes(query.trim().toLowerCase()))
+
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="max-w-3xl mx-auto flex flex-col gap-5">
       {/* Header */}
-      <div>
-        <h2 className="text-xl font-bold">Escalas Gerais</h2>
-        <p className="text-sm text-[var(--muted-foreground)]">Selecione um ministério para ver a escala.</p>
+      <div className="flex flex-col gap-2">
+        <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Escalas Gerais</h2>
+        <p className="text-[15px] text-[var(--muted-foreground)]">Selecione um ministério para visualizar e gerenciar a sua escala.</p>
       </div>
 
-      {/* Ministry grid with background */}
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--muted-foreground)]" />
+        <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar ministério..." style={{ paddingLeft: 48 }} />
+      </div>
+
+      {/* Ministry grid */}
       <div className="relative rounded-2xl overflow-hidden">
-        {/* Background */}
-        {bgImage ? (
+        {bgImage && (
           <div className="absolute inset-0">
             <img src={bgImage} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
+            <div className="absolute inset-0 bg-[#0B1220]/85" />
           </div>
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1A2540] via-[#131C2E] to-[#0F1829] border border-[var(--border)] rounded-2xl" />
         )}
-
-        {/* Grid of ministry icons - grouped */}
-        <div className="relative z-10 p-6">
-          {(() => {
-            // Group ministries
-            const groupMap: Record<string, Ministry[]> = {}
-            for (const m of ministries) {
-              const group = m.group_name || 'Outros'
-              if (!groupMap[group]) groupMap[group] = []
-              groupMap[group].push(m)
-            }
-
-            const groups = GROUP_ORDER
-              .filter(g => groupMap[g] && groupMap[g].length > 0)
-              .map(g => groupMap[g])
-
-            const extraGroups = Object.keys(groupMap)
-              .filter(g => !GROUP_ORDER.includes(g))
-              .map(g => groupMap[g])
-              .filter(g => g.length > 0)
-
-            const allGroups = [...groups, ...extraGroups]
-
-            return (
-              <div className="space-y-6">
-                {allGroups.map((items, idx) => (
-                  <div key={idx} className="flex flex-wrap justify-center gap-4">
-                    {items.map(m => (
-                      m.slug === 'louvor' ? (
-                      <button
-                        key={m.id}
-                        onClick={() => setSelectedMinistry(m.id)}
-                        className="flex flex-col items-center gap-1.5 transition-all active:scale-90 hover:scale-105"
-                      >
-                        <div className={`relative w-[60px] h-[60px] rounded-[14px] flex items-center justify-center shadow-lg transition-all ${
-                          ministriesWithSchedule.has(m.id)
-                            ? ''
-                            : 'bg-[#1A2540]/80 border border-[#25324A]/60 hover:border-[#5EE6C0]/50'
-                        }`}>
-                          {ministriesWithSchedule.has(m.id) && (
-                            <div className="absolute inset-[-2px] rounded-[16px] animate-spin-slow" style={{
-                              background: 'conic-gradient(from 0deg, transparent, #22c55e, #4ade80, transparent, #22c55e, transparent)',
-                              mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                              maskComposite: 'xor',
-                              WebkitMaskComposite: 'xor',
-                              padding: '2px',
-                              borderRadius: '16px',
-                            }} />
-                          )}
-                          <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                            ministriesWithSchedule.has(m.id) ? 'bg-[#1A2540]' : ''
-                          }`}>
-                            <img src={getMinistryIcon3D(m.slug)} alt={m.name} className="w-[36px] h-[36px] object-contain" />
-                          </div>
-                        </div>
-                        <span className={`text-[9px] text-center leading-tight font-medium w-[65px] break-words ${
-                          ministriesWithSchedule.has(m.id) ? 'text-green-400' : 'text-[var(--muted-foreground)]'
-                        }`}>{m.name}</span>
-                      </button>
-                      ) : (
-                      <a
-                        key={m.id}
-                        href={`/admin/ministerios/${m.slug}`}
-                        className="flex flex-col items-center gap-1.5 transition-all active:scale-90 hover:scale-105"
-                      >
-                        <div className={`relative w-[60px] h-[60px] rounded-[14px] flex items-center justify-center shadow-lg transition-all ${
-                          ministriesWithSchedule.has(m.id)
-                            ? 'glow-border-green'
-                            : 'bg-[#1A2540]/80 border border-[#25324A]/60 hover:border-[#5EE6C0]/50'
-                        }`}>
-                          {ministriesWithSchedule.has(m.id) && (
-                            <div className="absolute inset-[-2px] rounded-[16px] animate-spin-slow" style={{
-                              background: 'conic-gradient(from 0deg, transparent, #22c55e, #4ade80, transparent, #22c55e, transparent)',
-                              mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                              maskComposite: 'xor',
-                              WebkitMaskComposite: 'xor',
-                              padding: '2px',
-                              borderRadius: '16px',
-                            }} />
-                          )}
-                          <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                            ministriesWithSchedule.has(m.id) ? 'bg-[#1A2540]' : ''
-                          }`}>
-                            <img
-                              src={getMinistryIcon3D(m.slug)}
-                              alt={m.name}
-                              className="w-[36px] h-[36px] object-contain"
-                            />
-                          </div>
-                        </div>
-                        <span className={`text-[9px] text-center leading-tight font-medium w-[65px] break-words ${
-                          ministriesWithSchedule.has(m.id) ? 'text-green-400' : 'text-[var(--muted-foreground)]'
-                        }`}>
-                          {m.name}
-                        </span>
-                      </a>
-                      )
-                    ))}
-                  </div>
-                ))}
-              </div>
+        <div className={`relative z-10 grid grid-cols-3 sm:grid-cols-4 gap-3 ${bgImage ? 'p-3' : ''}`}>
+          {visibleMinistries.map(m => {
+            const published = ministriesWithSchedule.has(m.id)
+            const content = (
+              <>
+                {published && <span className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80]" title="Escala publicada" />}
+                <img src={getMinistryIcon3D(m.slug)} alt="" className="w-11 h-11 object-contain" />
+                <span className={`text-[13px] font-bold text-center leading-tight break-words ${published ? 'text-green-300' : ''}`}>{m.name}</span>
+              </>
             )
-          })()}
+            const cls = `relative flex aspect-[0.95] flex-col items-center justify-center gap-3 rounded-2xl border p-2 transition active:scale-95 bg-gradient-to-b from-[#1A2540] to-[#131C2E] ${
+              published ? 'border-green-500/50' : 'border-[var(--border)] hover:border-[#5EE6C0]/50'
+            } ${selectedMinistry === m.id ? 'ring-2 ring-[var(--primary)]' : ''}`
+            return m.slug === 'louvor'
+              ? <button key={m.id} onClick={() => setSelectedMinistry(m.id)} className={cls}>{content}</button>
+              : <a key={m.id} href={`/admin/ministerios/${m.slug}`} className={cls}>{content}</a>
+          })}
         </div>
+        {visibleMinistries.length === 0 && <p className="text-center text-sm text-[var(--muted-foreground)] py-6">Nenhum ministério encontrado.</p>}
       </div>
+      <p className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]"><span className="w-2.5 h-2.5 rounded-full bg-green-400" /> Escala publicada no mês</p>
 
       {/* Selected ministry schedule */}
       {selectedMinistry && selectedMinistryData && (
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold">{selectedMinistryData.name}</h3>
-            <button onClick={() => setSelectedMinistry(null)} className="text-xs text-[var(--muted-foreground)]">✕ Fechar</button>
+            <h3 className="text-xl font-bold">{selectedMinistryData.name}</h3>
+            <button onClick={() => setSelectedMinistry(null)} className="min-h-[44px] px-3 text-sm text-[var(--muted-foreground)]">✕ Fechar</button>
           </div>
 
           {/* Month nav */}
           <div className="flex items-center justify-between">
-            <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-2 rounded-lg bg-[var(--accent)]">
+            <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="w-11 h-11 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)]" aria-label="Mês anterior">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <span className="text-sm font-semibold capitalize">{format(currentDate, 'MMMM yyyy', { locale: ptBR })}</span>
-            <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-2 rounded-lg bg-[var(--accent)]">
+            <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="w-11 h-11 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)]" aria-label="Próximo mês">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>

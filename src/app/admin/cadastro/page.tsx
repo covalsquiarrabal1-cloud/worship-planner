@@ -116,13 +116,16 @@ export default function CadastroPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Cadastro</h2>
-        <div className="flex gap-2">
-          <button onClick={exportExcel} disabled={cadastro.length === 0} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-medium hover:bg-green-500/20 disabled:opacity-40">
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-2">
+          <h2 className="text-[2.4rem] font-extrabold leading-tight tracking-tight">Cadastro</h2>
+          <p className="text-[15px] text-[var(--muted-foreground)]">Pessoas da igreja, funções e ministérios.</p>
+        </div>
+        <div className="flex gap-2 shrink-0 pt-2">
+          <button onClick={exportExcel} disabled={cadastro.length === 0} className="flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:border-[#5EE6C0] disabled:opacity-40">
             <FileSpreadsheet className="w-4 h-4" /> Excel
           </button>
-          <button onClick={exportPDF} disabled={cadastro.length === 0} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium hover:bg-red-500/20 disabled:opacity-40">
+          <button onClick={exportPDF} disabled={cadastro.length === 0} className="flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:border-[#5EE6C0] disabled:opacity-40">
             <FileDown className="w-4 h-4" /> PDF
           </button>
         </div>
@@ -131,10 +134,10 @@ export default function CadastroPage() {
       {/* Search + Add */}
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)] pointer-events-none" />
-          <input type="text" placeholder="Buscar por nome..." value={search} onChange={e => setSearch(e.target.value)} className="w-full !pl-11" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--muted-foreground)] pointer-events-none" />
+          <input type="text" placeholder="Buscar por nome..." value={search} onChange={e => setSearch(e.target.value)} className="w-full" style={{ paddingLeft: 48 }} />
         </div>
-        <button onClick={() => setShowForm(!showForm)} className={`px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 shrink-0 transition-colors ${showForm ? 'bg-red-500/20 text-red-400' : 'bg-[#5EE6C0] text-[#0B1220] hover:bg-[#4CD4AE]'}`}>
+        <button onClick={() => setShowForm(!showForm)} className={`px-4 min-h-[48px] rounded-xl text-sm font-bold flex items-center gap-2 shrink-0 transition-colors ${showForm ? 'bg-red-500/20 text-red-400' : 'bg-[#5EE6C0] text-[#0B1220] hover:bg-[#4CD4AE]'}`}>
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {showForm ? 'Fechar' : 'Cadastrar'}
         </button>
@@ -142,7 +145,7 @@ export default function CadastroPage() {
 
       {/* Filter */}
       <div className="flex gap-2 flex-wrap">
-        <button onClick={() => setFilterNoRole(!filterNoRole)} className={`px-6 py-3 rounded-xl text-sm font-medium transition-colors border ${filterNoRole ? 'bg-red-500/15 text-red-400 border-red-500/40' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--muted-foreground)]'}`}>
+        <button onClick={() => setFilterNoRole(!filterNoRole)} className={`px-4 min-h-[44px] rounded-full text-sm font-medium transition-colors border ${filterNoRole ? 'bg-red-500/15 text-red-400 border-red-500/40' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--muted-foreground)]'}`}>
           {filterNoRole ? '✓ ' : ''}Sem função/ministério
         </button>
       </div>
@@ -150,7 +153,7 @@ export default function CadastroPage() {
       {/* New person form */}
       {showForm && (
         <div className="card space-y-4">
-          <h4 className="text-sm font-semibold">Nova Pessoa</h4>
+          <h4 className="text-lg font-bold">Nova pessoa</h4>
           <div className="space-y-3">
             <input type="text" placeholder="Nome completo *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
             <input type="email" placeholder="E-mail *" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
@@ -180,7 +183,7 @@ export default function CadastroPage() {
               </div>
             </div>
           </div>
-          <button onClick={handleSubmit} disabled={saving || !form.name.trim() || !form.email.trim()} className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4CD4AE] transition-colors">
+          <button onClick={handleSubmit} disabled={saving || !form.name.trim() || !form.email.trim()} className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold min-h-[52px] rounded-2xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4CD4AE] transition-colors">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Cadastrar Pessoa
           </button>
         </div>
@@ -224,13 +227,18 @@ export default function CadastroPage() {
                 />
               ) : (
               <>
-              <button onClick={() => { const next = expandedPerson === person.email ? null : person.email; setExpandedPerson(next); if (next && !personRoles[person.email]) loadPersonRoles(person.email) }} className="w-full flex items-center justify-between">
-                <div className="text-left">
-                  <p className="text-sm font-medium">{person.name}</p>
-                  <p className="text-xs text-[var(--muted-foreground)]">{person.email}</p>
+              <button onClick={() => { const next = expandedPerson === person.email ? null : person.email; setExpandedPerson(next); if (next && !personRoles[person.email]) loadPersonRoles(person.email) }} className="w-full flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0 text-left">
+                  <span className="w-11 h-11 shrink-0 rounded-full bg-[#5EE6C0]/12 border border-[#5EE6C0]/30 text-[#5EE6C0] text-sm font-bold flex items-center justify-center">
+                    {person.name.split(' ').filter(Boolean).slice(0, 2).map((w: string) => w[0]).join('').toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-semibold truncate">{person.name}</p>
+                    <p className="text-xs text-[var(--muted-foreground)] truncate">{person.email}</p>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#5EE6C0] font-semibold">
+                  <span className="text-xs text-[#5EE6C0] font-semibold text-right">
                     {person.person_roles?.filter((r: string) => r !== 'Membro').length > 0
                       ? `Função: ${person.person_roles.filter((r: string) => r !== 'Membro').join(', ')}`
                       : person.ministries.length > 0

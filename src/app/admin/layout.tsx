@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supabase/server'
 import { AdminBottomNav } from '@/components/BottomNav'
-import { LogoutButton } from '@/components/LogoutButton'
+import { AppHeader } from '@/components/AppHeader'
 
 export default async function AdminLayout({
   children,
@@ -25,14 +25,8 @@ export default async function AdminLayout({
 
   return (
     <div style={{ width: '100%', maxWidth: '100vw', position: 'relative' }}>
-      <header className="sticky top-0 z-40 bg-[var(--background)] border-b border-[var(--border)] px-8 py-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div className="w-8" />
-          <h1 className="text-lg font-bold">Worship Planner</h1>
-          <LogoutButton />
-        </div>
-      </header>
-      <main className="px-8 py-6 max-w-5xl mx-auto">
+      <AppHeader />
+      <main className="px-5 sm:px-8 py-6 max-w-5xl mx-auto">
         {children}
         {/* Spacer for bottom nav */}
         <div style={{ height: '80px' }} aria-hidden="true" />

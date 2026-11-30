@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supabase/server'
 import { MemberBottomNav } from '@/components/BottomNav'
-import { LogoutButton } from '@/components/LogoutButton'
+import { AppHeader } from '@/components/AppHeader'
 import Link from 'next/link'
 
 export default async function MemberLayout({
@@ -57,13 +57,9 @@ export default async function MemberLayout({
 
   return (
     <div className="min-h-screen pb-safe">
-      <header className="sticky top-0 z-40 bg-[var(--background)] border-b border-[var(--border)] px-6 py-3 flex items-center justify-between">
-        <div className="w-8" />
-        <h1 className="text-lg font-bold">Worship Planner</h1>
-        <LogoutButton />
-      </header>
+      <AppHeader />
       {isLeader && (
-        <div className="px-6 pt-3">
+        <div className="px-5 pt-3">
           <Link
             href="/lider"
             className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#5EE6C0]/10 border border-[#5EE6C0]/30 text-[#5EE6C0] text-sm font-medium hover:bg-[#5EE6C0]/20 transition-colors"
@@ -72,7 +68,7 @@ export default async function MemberLayout({
           </Link>
         </div>
       )}
-      <main className="px-6 py-4">
+      <main className="px-5 py-5">
         {children}
       </main>
       <MemberBottomNav showMusicas={isWorshipMember} showAllSchedules={canViewAllSchedules} isStaff={isStaff} isWorshipMember={isWorshipMember} />
