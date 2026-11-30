@@ -251,7 +251,8 @@ export default function ConfigLouvorPage() {
         </div>
         <div className="space-y-2">
           {scaleTypes.map((st) => (
-            <div key={st.id} className="card flex items-center justify-between gap-3">
+            <div key={st.id} className="space-y-2">
+            <div className="card flex items-center justify-between gap-3">
               <div className="flex-1">
                 <span className="text-sm font-medium">{st.name}</span>
                 <div className="flex gap-2 mt-1">
@@ -265,6 +266,11 @@ export default function ConfigLouvorPage() {
                 <button onClick={() => deleteScaleType(st.id)} className="p-1.5 text-red-400 hover:bg-red-500/10 rounded"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             </div>
+            {/* Edit form opens right below the clicked item */}
+            {editingScaleType?.id === st.id && (
+              <ScaleTypeEditForm key={st.id} scaleType={editingScaleType} onClose={() => setEditingScaleType(null)} onSave={() => { setEditingScaleType(null); loadAll() }} />
+            )}
+            </div>
           ))}
         </div>
         {showScaleForm && (
@@ -273,9 +279,6 @@ export default function ConfigLouvorPage() {
             <button type="submit" className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium">Salvar</button>
             <button type="button" onClick={() => setShowScaleForm(false)} className="p-2 text-[var(--muted-foreground)]"><X className="w-4 h-4" /></button>
           </form>
-        )}
-        {editingScaleType && (
-          <ScaleTypeEditForm scaleType={editingScaleType} onClose={() => setEditingScaleType(null)} onSave={() => { setEditingScaleType(null); loadAll() }} />
         )}
       </section>
 
