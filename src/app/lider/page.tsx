@@ -85,7 +85,7 @@ export default function LiderPage() {
           <Link
             key={m.id}
             href={`/lider/${m.slug}`}
-            className="card flex flex-col items-center justify-center py-8 hover:border-[#58a6ff] transition-colors text-center"
+            className="card flex flex-col items-center justify-center py-8 hover:border-[#5EE6C0] transition-colors text-center"
           >
             <span className="text-2xl mb-2">
               {ministryIcons[m.slug] || '🎭'}

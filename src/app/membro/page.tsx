@@ -223,8 +223,8 @@ export default function MemberSchedulePage() {
                 onClick={() => setSelectedMinistry(m.slug)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedMinistry === m.slug
-                    ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20'
-                    : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'
+                    ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20'
+                    : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'
                 }`}
               >
                 {m.name}
@@ -239,11 +239,11 @@ export default function MemberSchedulePage() {
 
         {/* Month nav */}
         <div className="flex items-center justify-between">
-          <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronLeft className="w-5 h-5" />
           </button>
           <span className="text-base font-semibold capitalize">{format(currentDate, 'MMMM yyyy', { locale: ptBR })}</span>
-          <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
@@ -277,7 +277,7 @@ export default function MemberSchedulePage() {
                         {a.member?.nickname || a.member?.name || '-'}
                       </span>
                       {a.role_name && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#58a6ff]/15 text-[#58a6ff] font-medium">{a.role_name}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#5EE6C0]/15 text-[#5EE6C0] font-medium">{a.role_name}</span>
                       )}
                     </div>
                   ))}
@@ -341,24 +341,24 @@ export default function MemberSchedulePage() {
       <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => { playClick(); setView('mensal') }}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           Mensal
         </button>
         <button
           onClick={() => { playClick(); setView('semanal') }}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           Semanal
         </button>
       </div>
       {view === 'semanal' && weeks.length > 0 && (
         <div className="flex items-center justify-center gap-3">
-          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronLeft className="w-4 h-4" />
           </button>
           <span className="text-sm font-medium">Sem {currentWeek}</span>
-          <button onClick={() => setCurrentWeek(w => w + 1)} className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentWeek(w => w + 1)} className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>

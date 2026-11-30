@@ -55,7 +55,7 @@ export default function SetupAdminPage() {
           <button
             onClick={handlePromote}
             disabled={loading}
-            className="w-full bg-white text-black font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {loading ? (
               <Loader2 className="w-5 h-5 animate-spin" />

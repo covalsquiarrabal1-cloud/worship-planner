@@ -69,7 +69,7 @@ export default function FuncoesPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/admin/config" className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <Link href="/admin/config" className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
@@ -93,7 +93,7 @@ export default function FuncoesPage() {
           <button
             onClick={addRole}
             disabled={!newName.trim() || adding}
-            className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium disabled:opacity-40 hover:bg-gray-100 shrink-0 flex items-center gap-2"
+            className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium disabled:opacity-40 hover:bg-[#4CD4AE] shrink-0 flex items-center gap-2"
           >
             {adding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             Adicionar
@@ -107,7 +107,7 @@ export default function FuncoesPage() {
         {roles.map((role) => (
           <div key={role.id} className="card flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Tag className="w-4 h-4 text-[#58a6ff]" />
+              <Tag className="w-4 h-4 text-[#5EE6C0]" />
               <span className="text-sm font-medium">{role.name}</span>
             </div>
             <button

@@ -198,7 +198,7 @@ export default function MemberMusicasPage() {
           <button
             onClick={sendSuggestion}
             disabled={sending || (!suggestionLink.trim() && !suggestionMessage.trim())}
-            className="w-full bg-white text-black font-medium py-2.5 rounded-lg text-sm disabled:opacity-40"
+            className="w-full bg-[#5EE6C0] text-[#0B1220] font-medium py-2.5 rounded-lg text-sm disabled:opacity-40"
           >
             {sending ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Enviar Sugestão'}
           </button>

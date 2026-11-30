@@ -105,7 +105,7 @@ export default function MinisteriosPage() {
     <div className="flex flex-col items-center px-3 pb-8">
       {/* Sub-tabs */}
       <div className="flex gap-2 overflow-x-auto pb-3 w-full max-w-[360px]">
-        <Link href="/admin/ministerios" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/ministerios" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Ministérios
         </Link>
         <Link href="/admin/formulario" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
@@ -125,14 +125,14 @@ export default function MinisteriosPage() {
         >
           {/* Animated flowing border */}
           <div className="absolute inset-0 rounded-[32px] animate-spin-slow" style={{
-            background: 'conic-gradient(from 0deg, transparent 0%, rgba(88,166,255,0.4) 10%, transparent 20%, rgba(88,166,255,0.2) 40%, transparent 50%, rgba(88,166,255,0.4) 70%, transparent 80%)',
+            background: 'conic-gradient(from 0deg, transparent 0%, rgba(94,230,192,0.4) 10%, transparent 20%, rgba(94,230,192,0.2) 40%, transparent 50%, rgba(94,230,192,0.4) 70%, transparent 80%)',
             mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
             maskComposite: 'xor',
             WebkitMaskComposite: 'xor',
             padding: '1.5px',
           }} />
           {/* Inner background */}
-          <div className="absolute inset-[1.5px] rounded-[31px] bg-[#0d1117]/90" />
+          <div className="absolute inset-[1.5px] rounded-[31px] bg-[#0F1829]/90" />
 
           {/* Icons */}
           <div className="relative z-10 flex flex-wrap items-center justify-center content-center gap-5">
@@ -145,10 +145,10 @@ export default function MinisteriosPage() {
                 <div className="relative w-[88px] h-[88px] rounded-[18px] flex items-center justify-center group">
                   {/* Glow border */}
                   <div className="absolute inset-0 rounded-[18px] opacity-60 group-hover:opacity-100 transition-opacity animate-pulse-glow" style={{
-                    background: 'linear-gradient(135deg, rgba(88,166,255,0.3), rgba(88,166,255,0.1), rgba(88,166,255,0.3))',
-                    boxShadow: '0 0 12px rgba(88,166,255,0.15), inset 0 0 12px rgba(88,166,255,0.05)',
+                    background: 'linear-gradient(135deg, rgba(94,230,192,0.3), rgba(94,230,192,0.1), rgba(94,230,192,0.3))',
+                    boxShadow: '0 0 12px rgba(94,230,192,0.15), inset 0 0 12px rgba(94,230,192,0.05)',
                   }} />
-                  <div className="absolute inset-[1px] rounded-[17px] bg-[#1c2128] flex items-center justify-center">
+                  <div className="absolute inset-[1px] rounded-[17px] bg-[#1A2540] flex items-center justify-center">
                     <img
                       src={m.slug === 'louvor' ? getMinistryIcon3D('louvor') : getMinistryIcon3D(m.slug)}
                       alt={m.name}

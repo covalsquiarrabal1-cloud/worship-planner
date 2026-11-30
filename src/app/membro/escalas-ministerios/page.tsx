@@ -59,11 +59,11 @@ export default function MinisteriosStaffPage() {
     return (
       <div className="space-y-5">
         <div className="flex items-center gap-3">
-          <button onClick={() => setSelectedMinistry(null)} className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setSelectedMinistry(null)} className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1c2128] border border-[#30363d] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#1A2540] border border-[#25324A] flex items-center justify-center">
               <img src={getMinistryIcon3D(selectedMinistry.slug)} alt={selectedMinistry.name} className="w-7 h-7 object-contain" />
             </div>
             <div>
@@ -103,7 +103,7 @@ export default function MinisteriosStaffPage() {
 
             {/* Members */}
             <section className="space-y-2">
-              <h3 className="text-sm font-semibold text-[#58a6ff] flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-[#5EE6C0] flex items-center gap-2">
                 <Users className="w-4 h-4" /> Membros ({regularMembers.length})
               </h3>
               {regularMembers.length === 0 ? (
@@ -112,7 +112,7 @@ export default function MinisteriosStaffPage() {
                 <div className="grid gap-2">
                   {regularMembers.map(m => (
                     <div key={m.id} className="card flex items-center gap-3 py-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#58a6ff]/20 flex items-center justify-center text-[#58a6ff] text-xs font-bold">
+                      <div className="w-8 h-8 rounded-full bg-[#5EE6C0]/20 flex items-center justify-center text-[#5EE6C0] text-xs font-bold">
                         {(m.nickname || m.name).charAt(0).toUpperCase()}
                       </div>
                       <p className="text-sm font-medium">{m.nickname || m.name}</p>
@@ -125,7 +125,7 @@ export default function MinisteriosStaffPage() {
             {/* Total */}
             <div className="card flex items-center justify-between bg-[var(--accent)]">
               <span className="text-sm font-semibold">Total</span>
-              <span className="text-sm font-bold text-[#58a6ff]">{members.length}</span>
+              <span className="text-sm font-bold text-[#5EE6C0]">{members.length}</span>
             </div>
           </div>
         )}
@@ -167,14 +167,14 @@ export default function MinisteriosStaffPage() {
         >
           {/* Animated flowing border */}
           <div className="absolute inset-0 rounded-[32px] animate-spin-slow" style={{
-            background: 'conic-gradient(from 0deg, transparent 0%, rgba(88,166,255,0.4) 10%, transparent 20%, rgba(88,166,255,0.2) 40%, transparent 50%, rgba(88,166,255,0.4) 70%, transparent 80%)',
+            background: 'conic-gradient(from 0deg, transparent 0%, rgba(94,230,192,0.4) 10%, transparent 20%, rgba(94,230,192,0.2) 40%, transparent 50%, rgba(94,230,192,0.4) 70%, transparent 80%)',
             mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
             maskComposite: 'xor',
             WebkitMaskComposite: 'xor',
             padding: '1.5px',
           }} />
           {/* Inner background */}
-          <div className="absolute inset-[1.5px] rounded-[31px] bg-[#0d1117]/90" />
+          <div className="absolute inset-[1.5px] rounded-[31px] bg-[#0F1829]/90" />
 
           {/* Icons */}
           <div className="relative z-10 flex flex-wrap items-center justify-center content-center gap-5">
@@ -186,10 +186,10 @@ export default function MinisteriosStaffPage() {
               >
                 <div className="relative w-[77px] h-[77px] rounded-[16px] flex items-center justify-center group">
                   <div className="absolute inset-0 rounded-[16px] opacity-60 group-hover:opacity-100 transition-opacity" style={{
-                    background: 'linear-gradient(135deg, rgba(88,166,255,0.3), rgba(88,166,255,0.1), rgba(88,166,255,0.3))',
-                    boxShadow: '0 0 12px rgba(88,166,255,0.15), inset 0 0 12px rgba(88,166,255,0.05)',
+                    background: 'linear-gradient(135deg, rgba(94,230,192,0.3), rgba(94,230,192,0.1), rgba(94,230,192,0.3))',
+                    boxShadow: '0 0 12px rgba(94,230,192,0.15), inset 0 0 12px rgba(94,230,192,0.05)',
                   }} />
-                  <div className="absolute inset-[1px] rounded-[15px] bg-[#1c2128] flex items-center justify-center">
+                  <div className="absolute inset-[1px] rounded-[15px] bg-[#1A2540] flex items-center justify-center">
                     <img
                       src={getMinistryIcon3D(m.slug)}
                       alt={m.name}

@@ -137,7 +137,7 @@ export default function RelatoriosPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-3 mb-2">
-        <Link href="/admin" className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <Link href="/admin" className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
@@ -150,13 +150,13 @@ export default function RelatoriosPage() {
       <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 flex gap-1">
         <button
           onClick={() => setTab('visao')}
-          className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all text-center ${tab === 'visao' ? 'bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all text-center ${tab === 'visao' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           Visão Geral
         </button>
         <button
           onClick={() => setTab('multi')}
-          className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all text-center ${tab === 'multi' ? 'bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`flex-1 py-3 rounded-xl text-sm font-semibold transition-all text-center ${tab === 'multi' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           +1 Ministério ({data.multiArea.length})
         </button>
@@ -178,7 +178,7 @@ export default function RelatoriosPage() {
       {/* Resumo Geral */}
       <div className="grid grid-cols-2 gap-3">
         <div className="card text-center py-5">
-          <p className="text-3xl font-bold text-[#58a6ff]">{data.totalUnique}</p>
+          <p className="text-3xl font-bold text-[#5EE6C0]">{data.totalUnique}</p>
           <p className="text-xs text-[var(--muted-foreground)] mt-1">Total de Membros</p>
         </div>
         <div className="card text-center py-5">
@@ -198,7 +198,7 @@ export default function RelatoriosPage() {
         <div className="card">
           <button onClick={() => toggleExpand('louvor')} className="w-full flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#1c2128] border border-[#30363d] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#1A2540] border border-[#25324A] flex items-center justify-center">
                 <img src={getMinistryIcon3D('louvor')} alt="Louvor" className="w-6 h-6 object-contain" />
               </div>
               <div className="text-left">
@@ -209,7 +209,7 @@ export default function RelatoriosPage() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#58a6ff]">{data.worshipCount}</span>
+              <span className="text-sm font-bold text-[#5EE6C0]">{data.worshipCount}</span>
               <ChevronDown className={`w-4 h-4 text-[var(--muted-foreground)] transition-transform ${expandedArea === 'louvor' ? 'rotate-180' : ''}`} />
             </div>
           </button>
@@ -230,7 +230,7 @@ export default function RelatoriosPage() {
           <div key={m.id} className="card">
             <button onClick={() => toggleExpand(m.slug)} className="w-full flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#1c2128] border border-[#30363d] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-[#1A2540] border border-[#25324A] flex items-center justify-center">
                   <img src={getMinistryIcon3D(m.slug)} alt={m.name} className="w-6 h-6 object-contain" />
                 </div>
                 <div className="text-left">
@@ -239,7 +239,7 @@ export default function RelatoriosPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-[#58a6ff]">{m.count}</span>
+                <span className="text-sm font-bold text-[#5EE6C0]">{m.count}</span>
                 <ChevronDown className={`w-4 h-4 text-[var(--muted-foreground)] transition-transform ${expandedArea === m.slug ? 'rotate-180' : ''}`} />
               </div>
             </button>
@@ -292,13 +292,13 @@ export default function RelatoriosPage() {
                 <p className="text-sm font-medium">{m.name}</p>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {m.areas.map((area, i) => (
-                    <span key={i} className="text-xs px-2 py-0.5 rounded-lg bg-[#58a6ff]/10 text-[#58a6ff]">
+                    <span key={i} className="text-xs px-2 py-0.5 rounded-lg bg-[#5EE6C0]/10 text-[#5EE6C0]">
                       {area}
                     </span>
                   ))}
                 </div>
               </div>
-              <span className="text-lg font-bold text-[#58a6ff] shrink-0 ml-3">
+              <span className="text-lg font-bold text-[#5EE6C0] shrink-0 ml-3">
                 {String(m.areas.length).padStart(2, '0')}
               </span>
             </div>

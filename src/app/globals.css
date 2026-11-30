@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #f0f6fc;
-  --card: #161b22;
-  --card-foreground: #f0f6fc;
-  --border: #30363d;
-  --input: #0d1117;
-  --primary: #58a6ff;
-  --primary-foreground: #ffffff;
-  --muted: #21262d;
-  --muted-foreground: #8b949e;
-  --accent: #1c2128;
-  --accent-foreground: #f0f6fc;
-  --destructive: #f85149;
+  --background: #0B1220;
+  --foreground: #F1F5F9;
+  --card: #131C2E;
+  --card-foreground: #F1F5F9;
+  --border: #25324A;
+  --input: #0F1829;
+  --primary: #5EE6C0;
+  --primary-foreground: #0B1220;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #1A2540;
+  --accent-foreground: #F1F5F9;
+  --destructive: #F87171;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --vocal-male: #60A5FA;
+  --vocal-female: #F472B6;
+  --songs: #A78BFA;
   --radius: 0.875rem;
 }
 
@@ -23,7 +28,8 @@
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(ellipse at top, rgba(94, 230, 192, 0.08), transparent 60%) no-repeat, var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -82,8 +88,8 @@ input:not([type]):focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #58a6ff;
-  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(94, 230, 192, 0.15);
 }
 
 input::placeholder,
@@ -99,7 +105,7 @@ input[type="checkbox"] {
   width: 20px;
   height: 20px;
   min-width: 20px;
-  border: 2px solid #30363d;
+  border: 2px solid var(--border);
   border-radius: 5px;
   background: var(--input);
   cursor: pointer;
@@ -108,12 +114,12 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:hover {
-  border-color: #58a6ff;
+  border-color: var(--primary);
 }
 
 input[type="checkbox"]:checked {
-  background: #58a6ff;
-  border-color: #58a6ff;
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 input[type="checkbox"]:checked::after {
@@ -123,7 +129,7 @@ input[type="checkbox"]:checked::after {
   top: 2px;
   width: 6px;
   height: 10px;
-  border: solid white;
+  border: solid var(--primary-foreground);
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
@@ -132,7 +138,7 @@ input[type="checkbox"]:checked::after {
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 40px;
@@ -153,10 +159,10 @@ button {
 
 .card {
   background: var(--card);
-  border: 1px solid rgba(48, 54, 61, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius);
   padding: 20px 32px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.15);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -165,7 +171,7 @@ button {
 }
 
 .card:hover {
-  border-color: rgba(48, 54, 61, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 /* ========================
@@ -186,7 +192,7 @@ button {
 
 .badge-guitar {
   background: rgba(219, 61, 61, 0.15);
-  color: #f85149;
+  color: #F87171;
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 12px;
@@ -198,7 +204,7 @@ button {
 
 .badge-bass {
   background: rgba(56, 139, 253, 0.15);
-  color: #58a6ff;
+  color: #60A5FA;
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 12px;
@@ -284,7 +290,7 @@ button {
 .border-flow-card {
   pointer-events: none;
   border: 2px solid transparent;
-  background: linear-gradient(90deg, transparent 30%, var(--flow-color, #58a6ff) 50%, transparent 70%);
+  background: linear-gradient(90deg, transparent 30%, var(--flow-color, var(--primary)) 50%, transparent 70%);
   background-size: 300% 300%;
   animation: border-travel 4s linear infinite;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);

@@ -214,7 +214,7 @@ export default function FormularioPage() {
                         type="checkbox"
                         checked={!!selected}
                         onChange={() => toggleMinistry(ministry.id)}
-                        className="w-5 h-5 rounded accent-[#58a6ff] flex-shrink-0"
+                        className="w-5 h-5 rounded accent-[#5EE6C0] flex-shrink-0"
                       />
                       <span className="font-medium text-sm flex-1 min-w-0">{ministry.name}</span>
                       {selected && (
@@ -224,7 +224,7 @@ export default function FormularioPage() {
                             onClick={(e) => { e.preventDefault(); setMinistryRole(ministry.id, 'membro') }}
                             className={`px-5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                               selected.role === 'membro' || selected.role === 'ambos'
-                                ? 'bg-[#58a6ff] text-white'
+                                ? 'bg-[#5EE6C0] text-[#0B1220]'
                                 : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'
                             }`}
                           >
@@ -281,7 +281,7 @@ export default function FormularioPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-white text-black font-bold py-4 rounded-2xl hover:bg-gray-100 disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all shadow-[0_4px_0_0_#888] hover:shadow-[0_2px_0_0_#888] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]"
+            className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold py-4 rounded-2xl hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all shadow-[0_4px_0_0_#3FB894] hover:shadow-[0_2px_0_0_#3FB894] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]"
           >
             {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Enviar Inscrição'}
           </button>

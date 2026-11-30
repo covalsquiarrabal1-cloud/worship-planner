@@ -148,7 +148,7 @@ export default function SetlistPage() {
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Importar Repertório'}
             </button>
           )}
-          <button onClick={() => setShowAddForm(true)} className="flex items-center gap-1.5 bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm">
+          <button onClick={() => setShowAddForm(true)} className="flex items-center gap-1.5 bg-[#5EE6C0] text-[#0B1220] font-semibold px-4 py-2 rounded-lg text-sm">
             <Plus className="w-4 h-4" /> Novo
           </button>
         </div>
@@ -182,7 +182,7 @@ export default function SetlistPage() {
             <input placeholder="Descrição" value={newItem.description} onChange={(e) => setNewItem(p => ({ ...p, description: e.target.value }))} />
             <input placeholder="Tom" value={newItem.key} onChange={(e) => setNewItem(p => ({ ...p, key: e.target.value }))} />
           </div>
-          <button onClick={addItem} disabled={saving || !newItem.title.trim()} className="bg-white text-black font-medium px-5 py-2 rounded-lg text-sm disabled:opacity-40">
+          <button onClick={addItem} disabled={saving || !newItem.title.trim()} className="bg-[#5EE6C0] text-[#0B1220] font-medium px-5 py-2 rounded-lg text-sm disabled:opacity-40">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Adicionar'}
           </button>
         </div>

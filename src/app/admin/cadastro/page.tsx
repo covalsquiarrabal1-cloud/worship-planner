@@ -134,7 +134,7 @@ export default function CadastroPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)] pointer-events-none" />
           <input type="text" placeholder="Buscar por nome..." value={search} onChange={e => setSearch(e.target.value)} className="w-full !pl-11" />
         </div>
-        <button onClick={() => setShowForm(!showForm)} className={`px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 shrink-0 transition-colors ${showForm ? 'bg-red-500/20 text-red-400' : 'bg-white text-black hover:bg-gray-100'}`}>
+        <button onClick={() => setShowForm(!showForm)} className={`px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 shrink-0 transition-colors ${showForm ? 'bg-red-500/20 text-red-400' : 'bg-[#5EE6C0] text-[#0B1220] hover:bg-[#4CD4AE]'}`}>
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {showForm ? 'Fechar' : 'Cadastrar'}
         </button>
@@ -163,7 +163,7 @@ export default function CadastroPage() {
               <label className="text-xs font-medium text-[var(--muted-foreground)] mb-2 block">Função(ões)</label>
               <div className="flex flex-wrap gap-2">
                 {roles.map(role => (
-                  <button key={role.id} type="button" onClick={() => toggleRole(role.id)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${form.role_ids.includes(role.id) ? 'bg-[#58a6ff] text-white' : 'bg-[var(--accent)] text-[var(--muted-foreground)] hover:bg-[var(--border)]'}`}>
+                  <button key={role.id} type="button" onClick={() => toggleRole(role.id)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${form.role_ids.includes(role.id) ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[var(--accent)] text-[var(--muted-foreground)] hover:bg-[var(--border)]'}`}>
                     {role.name}
                   </button>
                 ))}
@@ -180,7 +180,7 @@ export default function CadastroPage() {
               </div>
             </div>
           </div>
-          <button onClick={handleSubmit} disabled={saving || !form.name.trim() || !form.email.trim()} className="w-full bg-white text-black font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-gray-100 transition-colors">
+          <button onClick={handleSubmit} disabled={saving || !form.name.trim() || !form.email.trim()} className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4CD4AE] transition-colors">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Cadastrar Pessoa
           </button>
         </div>
@@ -230,7 +230,7 @@ export default function CadastroPage() {
                   <p className="text-xs text-[var(--muted-foreground)]">{person.email}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#58a6ff] font-semibold">
+                  <span className="text-xs text-[#5EE6C0] font-semibold">
                     {person.person_roles?.filter((r: string) => r !== 'Membro').length > 0
                       ? `Função: ${person.person_roles.filter((r: string) => r !== 'Membro').join(', ')}`
                       : person.ministries.length > 0
@@ -263,7 +263,7 @@ export default function CadastroPage() {
                       {person.ministries.map((m: any, i: number) => (
                         <div key={i} className="flex items-center justify-between px-3 py-2.5">
                           <span className="text-xs font-medium">{m.ministry_name}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${m.role === 'lider' || m.role === 'ambos' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#58a6ff]/20 text-[#58a6ff]'}`}>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${m.role === 'lider' || m.role === 'ambos' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#5EE6C0]/20 text-[#5EE6C0]'}`}>
                             {m.role === 'ambos' ? 'Membro + Líder' : m.role === 'lider' ? 'Líder' : 'Membro'}
                           </span>
                         </div>
@@ -273,7 +273,7 @@ export default function CadastroPage() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => setEditingPerson(person.email)}
-                      className="flex-1 py-2 rounded-xl bg-[#58a6ff]/10 text-[#58a6ff] text-xs font-semibold hover:bg-[#58a6ff]/20 transition-colors text-center"
+                      className="flex-1 py-2 rounded-xl bg-[#5EE6C0]/10 text-[#5EE6C0] text-xs font-semibold hover:bg-[#5EE6C0]/20 transition-colors text-center"
                     >
                       ✏️ Editar
                     </button>
@@ -360,11 +360,11 @@ function EditInline({ person, roles, ministries, personRoles, onSave, onCancel }
             setSaving(false)
           }}
           disabled={saving}
-          className="flex-1 bg-[#58a6ff] text-white py-2.5 rounded-xl text-sm font-medium disabled:opacity-40 flex items-center justify-center gap-2"
+          className="flex-1 bg-[#5EE6C0] text-[#0B1220] py-2.5 rounded-xl text-sm font-medium disabled:opacity-40 flex items-center justify-center gap-2"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : null} Salvar
         </button>
-        <button onClick={onCancel} className="px-4 py-2.5 text-[#8b949e] text-sm rounded-xl hover:bg-[var(--accent)]">Cancelar</button>
+        <button onClick={onCancel} className="px-4 py-2.5 text-[#94A3B8] text-sm rounded-xl hover:bg-[var(--accent)]">Cancelar</button>
       </div>
     </div>
   )

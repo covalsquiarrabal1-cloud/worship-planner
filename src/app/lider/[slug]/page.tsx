@@ -349,7 +349,7 @@ export default function LiderMinistryPage() {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-5 pb-24">
       <div className="flex items-center gap-3">
-        <Link href="/lider" className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <Link href="/lider" className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <h2 className="text-xl font-bold capitalize">{slug.replace('-', ' ')}</h2>
@@ -359,27 +359,27 @@ export default function LiderMinistryPage() {
       <div className={`grid gap-3 ${slug === 'intercessao-alive' ? 'grid-cols-4' : 'grid-cols-3'}`}>
         <button
           onClick={() => setTab('escala')}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'escala' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'escala' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           📅 Escala
         </button>
         <button
           onClick={() => setTab('membros')}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'membros' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'membros' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           <Users className="w-4 h-4 inline mr-1" /> Membros
         </button>
         {slug === 'intercessao-alive' && (
           <button
             onClick={() => setTab('momentos')}
-            className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'momentos' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+            className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'momentos' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
           >
             🕐 Momentos
           </button>
         )}
         <button
           onClick={() => setTab('mensagens')}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'mensagens' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all ${tab === 'mensagens' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           🔔 Notificar
         </button>
@@ -392,7 +392,7 @@ export default function LiderMinistryPage() {
             {momentos.length > 0 && (
               <button
                 onClick={exportMomentosPDF}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1c2128] border border-[#30363d] hover:border-red-400 transition-colors text-xs font-semibold"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1A2540] border border-[#25324A] hover:border-red-400 transition-colors text-xs font-semibold"
               >
                 <FileDown className="w-4 h-4 text-red-400" /> PDF
               </button>
@@ -450,7 +450,7 @@ export default function LiderMinistryPage() {
 
       {tab === 'membros' && (
         <div className="space-y-3">
-          <button onClick={() => setShowAddMember(true)} className="flex items-center gap-2 bg-[#1c2128] border border-[#30363d] px-4 py-3 rounded-2xl text-sm hover:border-[#58a6ff]">
+          <button onClick={() => setShowAddMember(true)} className="flex items-center gap-2 bg-[#1A2540] border border-[#25324A] px-4 py-3 rounded-2xl text-sm hover:border-[#5EE6C0]">
             <Plus className="w-4 h-4" /> Adicionar Membro
           </button>
           {showAddMember && (
@@ -461,21 +461,21 @@ export default function LiderMinistryPage() {
                 <button
                   type="button"
                   onClick={() => setNewMemberIsMembro(!newMemberIsMembro)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${newMemberIsMembro ? 'bg-[#58a6ff] text-white' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${newMemberIsMembro ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
                 >
                   Membro
                 </button>
                 <button
                   type="button"
                   onClick={() => setNewMemberIsLider(!newMemberIsLider)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${newMemberIsLider ? 'bg-amber-500 text-white' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${newMemberIsLider ? 'bg-amber-500 text-white' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
                 >
                   Líder
                 </button>
               </div>
               <div className="flex gap-2">
-                <button onClick={addMember} className="flex-1 bg-[#58a6ff] text-white py-2 rounded-xl text-sm font-medium">Salvar</button>
-                <button onClick={() => setShowAddMember(false)} className="px-4 py-2 text-[#8b949e] text-sm">Cancelar</button>
+                <button onClick={addMember} className="flex-1 bg-[#5EE6C0] text-[#0B1220] py-2 rounded-xl text-sm font-medium">Salvar</button>
+                <button onClick={() => setShowAddMember(false)} className="px-4 py-2 text-[#94A3B8] text-sm">Cancelar</button>
               </div>
             </div>
           )}
@@ -489,21 +489,21 @@ export default function LiderMinistryPage() {
                     <button
                       type="button"
                       onClick={() => setEditIsMembro(!editIsMembro)}
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${editIsMembro ? 'bg-[#58a6ff] text-white' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${editIsMembro ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
                     >
                       Membro
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditIsLider(!editIsLider)}
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${editIsLider ? 'bg-amber-500 text-white' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${editIsLider ? 'bg-amber-500 text-white' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
                     >
                       Líder
                     </button>
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={saveEdit} className="flex-1 bg-[#58a6ff] text-white py-2 rounded-xl text-sm font-medium">Salvar</button>
-                    <button onClick={() => setEditingMember(null)} className="px-4 py-2 text-[#8b949e] text-sm">Cancelar</button>
+                    <button onClick={saveEdit} className="flex-1 bg-[#5EE6C0] text-[#0B1220] py-2 rounded-xl text-sm font-medium">Salvar</button>
+                    <button onClick={() => setEditingMember(null)} className="px-4 py-2 text-[#94A3B8] text-sm">Cancelar</button>
                   </div>
                 </div>
               ) : (
@@ -515,7 +515,7 @@ export default function LiderMinistryPage() {
                         <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-amber-500/10 text-amber-400">Líder</span>
                       )}
                       {(m.role === 'membro' || m.role === 'ambos') && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#58a6ff]/10 text-[#58a6ff]">Membro</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#5EE6C0]/10 text-[#5EE6C0]">Membro</span>
                       )}
                       <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${m.is_blocked ? 'bg-red-500/10 text-red-400' : 'bg-green-500/10 text-green-400'}`}>
                         {m.is_blocked ? 'Inativo' : 'Ativo'}
@@ -524,7 +524,7 @@ export default function LiderMinistryPage() {
                     {m.email && <p className="text-xs text-[var(--muted-foreground)]">{m.email}</p>}
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    <button onClick={() => startEdit(m)} className="p-2 text-[#58a6ff] hover:bg-[#58a6ff]/10 rounded-xl">
+                    <button onClick={() => startEdit(m)} className="p-2 text-[#5EE6C0] hover:bg-[#5EE6C0]/10 rounded-xl">
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
@@ -533,7 +533,7 @@ export default function LiderMinistryPage() {
                     >
                       {m.is_blocked ? 'Ativar' : 'Inativar'}
                     </button>
-                    <button onClick={() => deleteMember(m.id)} className="p-2 text-[#f85149] hover:bg-[#f85149]/10 rounded-xl">
+                    <button onClick={() => deleteMember(m.id)} className="p-2 text-[#F87171] hover:bg-[#F87171]/10 rounded-xl">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -583,7 +583,7 @@ export default function LiderMinistryPage() {
                 setSendingNotif(false)
               }}
               disabled={sendingNotif || !notifTitle.trim() || !notifBody.trim()}
-              className="w-full bg-[#58a6ff] text-white py-3 rounded-xl text-sm font-semibold disabled:opacity-40 flex items-center justify-center gap-2"
+              className="w-full bg-[#5EE6C0] text-[#0B1220] py-3 rounded-xl text-sm font-semibold disabled:opacity-40 flex items-center justify-center gap-2"
             >
               {sendingNotif ? <Loader2 className="w-4 h-4 animate-spin" /> : '🔔'} Enviar para Membros
             </button>
@@ -595,11 +595,11 @@ export default function LiderMinistryPage() {
         <div className="space-y-4">
           {/* Month Nav */}
           <div className="flex items-center justify-between">
-            <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+            <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <span className="text-base font-semibold capitalize">{format(currentDate, 'MMMM yyyy', { locale: ptBR })}</span>
-            <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+            <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
@@ -608,15 +608,15 @@ export default function LiderMinistryPage() {
           <div className="grid grid-cols-2 gap-3">
             <Link
               href={`/lider/${slug}/gerar?month=${month}&year=${year}`}
-              className="flex flex-col items-center justify-center gap-2 bg-[#1c2128] border border-[#30363d] py-5 rounded-2xl hover:border-[#58a6ff] transition-colors"
+              className="flex flex-col items-center justify-center gap-2 bg-[#1A2540] border border-[#25324A] py-5 rounded-2xl hover:border-[#5EE6C0] transition-colors"
             >
-              <Plus className="w-5 h-5 text-[#58a6ff]" />
+              <Plus className="w-5 h-5 text-[#5EE6C0]" />
               <span className="text-xs font-semibold">GERAR</span>
             </Link>
             <button
               onClick={exportPDF}
               disabled={events.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[#1c2128] border border-[#30363d] py-5 rounded-2xl hover:border-red-400 transition-colors disabled:opacity-40"
+              className="flex flex-col items-center justify-center gap-2 bg-[#1A2540] border border-[#25324A] py-5 rounded-2xl hover:border-red-400 transition-colors disabled:opacity-40"
             >
               <FileDown className="w-5 h-5 text-red-400" />
               <span className="text-xs font-semibold">PDF</span>
@@ -628,19 +628,19 @@ export default function LiderMinistryPage() {
               disabled={publishing || events.length === 0}
               className={`flex flex-col items-center justify-center gap-2 border py-5 rounded-2xl transition-colors disabled:opacity-40 ${
                 isPublished
-                  ? 'bg-[#f85149]/10 border-[#f85149]/40 hover:border-[#f85149]'
-                  : 'bg-[#1c2128] border-[#30363d] hover:border-green-500'
+                  ? 'bg-[#F87171]/10 border-[#F87171]/40 hover:border-[#F87171]'
+                  : 'bg-[#1A2540] border-[#25324A] hover:border-green-500'
               }`}
             >
-              {publishing ? <Loader2 className="w-5 h-5 animate-spin" /> : isPublished ? <EyeOff className="w-5 h-5 text-[#f85149]" /> : <Eye className="w-5 h-5 text-green-400" />}
+              {publishing ? <Loader2 className="w-5 h-5 animate-spin" /> : isPublished ? <EyeOff className="w-5 h-5 text-[#F87171]" /> : <Eye className="w-5 h-5 text-green-400" />}
               <span className="text-xs font-semibold">{isPublished ? 'OCULTAR' : 'PUBLICAR'}</span>
             </button>
             <button
               onClick={deleteSchedule}
               disabled={events.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[#1c2128] border border-[#30363d] py-5 rounded-2xl hover:border-[#f85149] transition-colors disabled:opacity-40"
+              className="flex flex-col items-center justify-center gap-2 bg-[#1A2540] border border-[#25324A] py-5 rounded-2xl hover:border-[#F87171] transition-colors disabled:opacity-40"
             >
-              <Trash2 className="w-5 h-5 text-[#f85149]" />
+              <Trash2 className="w-5 h-5 text-[#F87171]" />
               <span className="text-xs font-semibold">EXCLUIR</span>
             </button>
           </div>
@@ -667,7 +667,7 @@ export default function LiderMinistryPage() {
             }
 
             return (
-            <div className="card p-0 overflow-x-auto border-2 border-[#30363d] rounded-xl">
+            <div className="card p-0 overflow-x-auto border-2 border-[#25324A] rounded-xl">
               <table className="w-full text-sm border-collapse text-center">
                 <thead>
                   <tr className="border-b-2 border-[var(--border)] bg-[var(--accent)]">
@@ -714,7 +714,7 @@ export default function LiderMinistryPage() {
                                 <div className="flex flex-col items-center">
                                   {colAssignments.map((a, idx) => (
                                     swappingAssignment === a.id ? (
-                                      <div key={a.id} className={`py-2 w-full ${idx > 0 ? 'border-t border-[#30363d]' : ''}`}>
+                                      <div key={a.id} className={`py-2 w-full ${idx > 0 ? 'border-t border-[#25324A]' : ''}`}>
                                         <select
                                           autoFocus
                                           className="!py-0.5 !px-1 !text-xs !w-auto !min-w-[100px] !rounded mx-auto block"
@@ -733,7 +733,7 @@ export default function LiderMinistryPage() {
                                         </select>
                                       </div>
                                     ) : (
-                                      <div key={a.id} className={`flex items-center justify-center gap-1 py-2 w-full ${idx > 0 ? 'border-t border-[#30363d]' : ''}`}>
+                                      <div key={a.id} className={`flex items-center justify-center gap-1 py-2 w-full ${idx > 0 ? 'border-t border-[#25324A]' : ''}`}>
                                         <button
                                           onClick={() => setSwappingAssignment(a.id)}
                                           className={`text-xs font-medium hover:underline cursor-pointer ${roleColors[a.role_name || ''] || 'text-white'}`}
@@ -750,10 +750,10 @@ export default function LiderMinistryPage() {
                                     )
                                   ))}
                                   {colAssignments.length === 0 && <div className="py-2"><span className="text-xs text-[var(--muted-foreground)]">-</span></div>}
-                                  <div className={`py-1.5 ${colAssignments.length > 0 ? 'border-t border-[#30363d]' : ''} w-full flex justify-center`}>
+                                  <div className={`py-1.5 ${colAssignments.length > 0 ? 'border-t border-[#25324A]' : ''} w-full flex justify-center`}>
                                     <button
                                       onClick={() => setSwappingAssignment(`add-${event.id}-${celNum}-${col}`)}
-                                      className="text-[#58a6ff] text-sm font-bold hover:bg-[#58a6ff]/10 w-6 h-6 rounded flex items-center justify-center"
+                                      className="text-[#5EE6C0] text-sm font-bold hover:bg-[#5EE6C0]/10 w-6 h-6 rounded flex items-center justify-center"
                                       title="Adicionar membro"
                                     >+</button>
                                   </div>

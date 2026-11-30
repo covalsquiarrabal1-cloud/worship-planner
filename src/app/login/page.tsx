@@ -249,7 +249,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#58a6ff] text-white font-bold py-5 rounded-2xl hover:bg-[#4c94e0] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
+              className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold py-5 rounded-2xl hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Criar Senha e Entrar'}
             </button>
@@ -292,7 +292,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#58a6ff] text-white font-bold py-5 rounded-2xl hover:bg-[#4c94e0] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
+                className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold py-5 rounded-2xl hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Enviar link de redefinição'}
               </button>
@@ -346,7 +346,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-white text-black font-bold py-5 rounded-2xl hover:bg-gray-100 disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all shadow-[0_4px_0_0_#888] hover:shadow-[0_2px_0_0_#888] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]"
+              className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold py-5 rounded-2xl hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all shadow-[0_4px_0_0_#3FB894] hover:shadow-[0_2px_0_0_#3FB894] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Entrar'}
             </button>
@@ -360,7 +360,7 @@ export default function LoginPage() {
             </p>
             <button
               onClick={() => { setResetMode(true); setError('') }}
-              className="w-full py-2 text-xs text-[#58a6ff] hover:underline transition-colors mt-2"
+              className="w-full py-2 text-xs text-[#5EE6C0] hover:underline transition-colors mt-2"
             >
               Esqueci minha senha
             </button>
@@ -371,7 +371,7 @@ export default function LoginPage() {
         {showInstallBtn && (
           <button
             onClick={handleInstall}
-            className="w-full mt-6 flex items-center justify-center gap-2 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-sm text-sm font-medium text-[var(--muted-foreground)] hover:text-[#58a6ff] hover:border-[#58a6ff]/50 transition-colors"
+            className="w-full mt-6 flex items-center justify-center gap-2 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-sm text-sm font-medium text-[var(--muted-foreground)] hover:text-[#5EE6C0] hover:border-[#5EE6C0]/50 transition-colors"
           >
             <Download className="w-4 h-4" />
             Instalar App na tela inicial

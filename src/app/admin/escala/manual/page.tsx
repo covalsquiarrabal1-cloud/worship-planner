@@ -213,7 +213,7 @@ export default function EscalaManualPage() {
         <button
           onClick={handleSave}
           disabled={saving || !selectedDate}
-          className="w-full bg-white text-black font-semibold py-2.5 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm"
+          className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-2.5 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm"
         >
           {saving ? (
             <>

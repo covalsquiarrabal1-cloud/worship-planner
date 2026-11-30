@@ -68,7 +68,7 @@ export default function MembrosPage() {
         <Link href="/admin" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Escalas
         </Link>
-        <Link href="/admin/membros" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/membros" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Membros
         </Link>
         <Link href="/admin/musicas" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
@@ -83,7 +83,7 @@ export default function MembrosPage() {
         <h2 className="text-xl font-bold">Membros</h2>
         <button
           onClick={() => { setEditingMember(null); setShowForm(true) }}
-          className="flex items-center gap-2 bg-white text-black font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-gray-100"
+          className="flex items-center gap-2 bg-[#5EE6C0] text-[#0B1220] font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-[#4CD4AE]"
         >
           <Plus className="w-4 h-4" />
           Novo
@@ -115,8 +115,8 @@ export default function MembrosPage() {
             onClick={() => setFilter(f.key as typeof filter)}
             className={`py-4 rounded-2xl text-sm whitespace-nowrap font-semibold transition-all ${
               filter === f.key
-                ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20'
-                : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'
+                ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20'
+                : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'
             }`}
           >
             {f.label}
@@ -175,7 +175,7 @@ export default function MembrosPage() {
                 </button>
                 <button
                   onClick={() => handleDeleteMember(member.id)}
-                  className="p-2 text-[#f85149] hover:bg-[#f85149]/10 rounded-xl"
+                  className="p-2 text-[#F87171] hover:bg-[#F87171]/10 rounded-xl"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -509,7 +509,7 @@ function MemberForm({
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-white text-black font-semibold py-3 rounded-lg disabled:opacity-50 flex items-center justify-center text-sm hover:bg-gray-100 transition-colors"
+              className="flex-1 bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-lg disabled:opacity-50 flex items-center justify-center text-sm hover:bg-[#4CD4AE] transition-colors"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
             </button>

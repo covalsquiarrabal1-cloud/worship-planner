@@ -214,7 +214,7 @@ export default function AdminMusicasPage() {
         <Link href="/admin/membros" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Membros
         </Link>
-        <Link href="/admin/musicas" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/musicas" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Músicas
         </Link>
         <Link href="/admin/minha-escala" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
@@ -226,19 +226,19 @@ export default function AdminMusicasPage() {
       <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => setTab('musicas')}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${tab === 'musicas' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${tab === 'musicas' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           <Music className="w-5 h-5" />
           Músicas
         </button>
         <button
           onClick={() => setTab('sugestoes')}
-          className={`py-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center gap-2 relative ${tab === 'sugestoes' ? 'bg-[#58a6ff] text-white shadow-lg shadow-[#58a6ff]/20' : 'bg-[#1c2128] border border-[#30363d] text-[#8b949e]'}`}
+          className={`py-5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center gap-2 relative ${tab === 'sugestoes' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-lg shadow-[#5EE6C0]/20' : 'bg-[#1A2540] border border-[#25324A] text-[#94A3B8]'}`}
         >
           <MessageSquare className="w-5 h-5" />
           Sugestões
           {suggestions.length > 0 && (
-            <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#f85149] text-white text-[10px] rounded-full flex items-center justify-center font-bold">
+            <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#F87171] text-white text-[10px] rounded-full flex items-center justify-center font-bold">
               {suggestions.length}
             </span>
           )}
@@ -296,9 +296,9 @@ export default function AdminMusicasPage() {
             <button
               onClick={generateSongs}
               disabled={generating}
-              className="flex flex-col items-center justify-center gap-2 bg-[#1c2128] border border-[#30363d] py-6 rounded-2xl hover:border-[#58a6ff] transition-colors disabled:opacity-50"
+              className="flex flex-col items-center justify-center gap-2 bg-[#1A2540] border border-[#25324A] py-6 rounded-2xl hover:border-[#5EE6C0] transition-colors disabled:opacity-50"
             >
-              {generating ? <Loader2 className="w-6 h-6 animate-spin text-[#58a6ff]" /> : <span className="text-2xl">🎵</span>}
+              {generating ? <Loader2 className="w-6 h-6 animate-spin text-[#5EE6C0]" /> : <span className="text-2xl">🎵</span>}
               <span className="text-xs font-semibold">GERAR LOUVORES</span>
             </button>
             <button
@@ -315,7 +315,7 @@ export default function AdminMusicasPage() {
                 if (res.ok) { alert('Todos os louvores excluídos.'); loadData() }
                 else alert('Erro: ' + data.error)
               }}
-              className="flex flex-col items-center justify-center gap-2 bg-[#1c2128] border border-[#30363d] py-6 rounded-2xl hover:border-[#f85149] transition-colors"
+              className="flex flex-col items-center justify-center gap-2 bg-[#1A2540] border border-[#25324A] py-6 rounded-2xl hover:border-[#F87171] transition-colors"
             >
               <span className="text-2xl">🗑</span>
               <span className="text-xs font-semibold">EXCLUIR LOUVORES</span>
@@ -341,7 +341,7 @@ export default function AdminMusicasPage() {
                       <button
                         onClick={() => generateSongsForEvent(event.id, event.scale_type?.name || 'este dia')}
                         disabled={generatingEvent === event.id}
-                        className="p-2 rounded-lg text-[#58a6ff] hover:bg-[#58a6ff]/10 disabled:opacity-50"
+                        className="p-2 rounded-lg text-[#5EE6C0] hover:bg-[#5EE6C0]/10 disabled:opacity-50"
                         title="Gerar louvores para este dia"
                       >
                         {generatingEvent === event.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Music className="w-4 h-4" />}
@@ -382,7 +382,7 @@ export default function AdminMusicasPage() {
                               <input className="!py-1 text-xs w-full" placeholder="Versão" value={editSongData.version} onChange={(e) => setEditSongData(p => ({ ...p, version: e.target.value }))} />
                               <input className="!py-1 text-xs w-full" placeholder="Ministro (ex: COVALSQUI / ÉRICA)" value={editSongData.minister} onChange={(e) => setEditSongData(p => ({ ...p, minister: e.target.value }))} />
                               <div className="flex gap-2">
-                                <button onClick={() => saveEditSong(song.id)} className="px-3 py-1 bg-white text-black rounded text-xs font-medium">Salvar</button>
+                                <button onClick={() => saveEditSong(song.id)} className="px-3 py-1 bg-[#5EE6C0] text-[#0B1220] rounded text-xs font-medium">Salvar</button>
                                 <button onClick={() => setEditingSong(null)} className="px-3 py-1 text-[var(--muted-foreground)] text-xs">Cancelar</button>
                               </div>
                             </div>
@@ -424,7 +424,7 @@ export default function AdminMusicasPage() {
                           {editingLink === song.id && editingSong !== song.id && (
                             <div className="flex gap-2 px-3">
                               <input type="url" placeholder="Cole o link" value={linkValue} onChange={(e) => setLinkValue(e.target.value)} autoFocus className="flex-1 !py-1.5 text-xs" />
-                              <button onClick={() => saveLink(song.id)} className="px-3 py-1.5 bg-white text-black rounded text-xs font-medium shrink-0">Salvar</button>
+                              <button onClick={() => saveLink(song.id)} className="px-3 py-1.5 bg-[#5EE6C0] text-[#0B1220] rounded text-xs font-medium shrink-0">Salvar</button>
                               <button onClick={() => setEditingLink(null)} className="p-1.5 text-[var(--muted-foreground)]"><X className="w-3.5 h-3.5" /></button>
                             </div>
                           )}
@@ -444,7 +444,7 @@ export default function AdminMusicasPage() {
                         <button
                           onClick={() => addSong(event.id)}
                           disabled={saving || !newTitle.trim()}
-                          className="flex-1 bg-white text-black font-medium py-2 rounded-lg text-sm disabled:opacity-40"
+                          className="flex-1 bg-[#5EE6C0] text-[#0B1220] font-medium py-2 rounded-lg text-sm disabled:opacity-40"
                         >
                           {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Adicionar'}
                         </button>

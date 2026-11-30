@@ -585,7 +585,7 @@ export default function AdminPage() {
     <div className="max-w-6xl mx-auto space-y-5">
       {/* Sub-tabs */}
       <div className="flex gap-2 overflow-x-auto pb-1">
-        <Link href="/admin" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Escalas
         </Link>
         <Link href="/admin/membros" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
@@ -647,14 +647,14 @@ export default function AdminPage() {
                   className={`
                     relative py-1 flex flex-col items-center justify-center rounded text-xs transition-all
                     ${!inMonth ? 'opacity-20 cursor-default' : 'cursor-pointer'}
-                    ${selected ? 'bg-white text-black font-bold' : ''}
+                    ${selected ? 'bg-[#5EE6C0] text-[#0B1220] font-bold' : ''}
                     ${!selected && today ? 'ring-1 ring-white/50' : ''}
-                    ${!selected && eventOnDay ? 'bg-[#58a6ff]/15' : ''}
+                    ${!selected && eventOnDay ? 'bg-[#5EE6C0]/15' : ''}
                     ${!selected && !eventOnDay && inMonth ? 'hover:bg-[var(--accent)]' : ''}
                   `}
                 >
                   <span>{format(day, 'd')}</span>
-                  {eventOnDay && <div className="absolute bottom-0 w-1 h-1 rounded-full bg-[#58a6ff]" />}
+                  {eventOnDay && <div className="absolute bottom-0 w-1 h-1 rounded-full bg-[#5EE6C0]" />}
                 </button>
               )
             })}
@@ -674,9 +674,9 @@ export default function AdminPage() {
             <button
               onClick={handleGerarEscala}
               disabled={selectedDates.length === 0}
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-6 rounded-2xl disabled:opacity-40 hover:border-[#58a6ff] hover:shadow-[0_0_12px_rgba(88,166,255,0.15)] transition-all"
+              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-6 rounded-2xl disabled:opacity-40 hover:border-[#5EE6C0] hover:shadow-[0_0_12px_rgba(94,230,192,0.15)] transition-all"
             >
-              <Plus className="w-6 h-6 text-[#58a6ff]" />
+              <Plus className="w-6 h-6 text-[#5EE6C0]" />
               <span className="text-sm font-semibold">GERAR ESCALA</span>
             </button>
             <button
@@ -701,7 +701,7 @@ export default function AdminPage() {
               }}
               className={`flex flex-col items-center justify-center gap-2 py-6 rounded-2xl transition-all ${
                 isPublished
-                  ? 'bg-[var(--card)] border border-[#f85149]/40 hover:border-[#f85149] text-[#f85149]'
+                  ? 'bg-[var(--card)] border border-[#F87171]/40 hover:border-[#F87171] text-[#F87171]'
                   : 'bg-[var(--card)] border border-[#2ea043]/40 hover:border-[#2ea043] text-[#3fb950]'
               }`}
             >
@@ -720,7 +720,7 @@ export default function AdminPage() {
             </Link>
             <Link
               href="/admin/config/louvor"
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#58a6ff]/50 transition-colors"
+              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#5EE6C0]/50 transition-colors"
             >
               <Settings className="w-5 h-5 text-[var(--muted-foreground)]" />
               <span className="text-xs font-medium text-[var(--muted-foreground)]">Configuração</span>
@@ -738,7 +738,7 @@ export default function AdminPage() {
                 if (res.ok) { setEvents([]); setIsPublished(false) }
                 else alert('Erro: ' + data.error)
               }}
-              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#f85149]/50 transition-colors"
+              className="flex flex-col items-center justify-center gap-2 bg-[var(--card)] border border-[var(--border)] py-4 rounded-2xl hover:border-[#F87171]/50 transition-colors"
             >
               <span className="text-lg">🗑</span>
               <span className="text-xs font-medium text-[var(--muted-foreground)]">Excluir</span>
@@ -770,30 +770,30 @@ export default function AdminPage() {
       <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 grid grid-cols-3 gap-1" style={{ marginTop: '32px' }}>
         <button
           onClick={() => setView('mensal')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'mensal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           Mensal
         </button>
         <button
           onClick={() => setView('semanal')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'semanal' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           Semanal
         </button>
         <button
           onClick={() => setView('pessoa')}
-          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'pessoa' ? 'bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+          className={`py-3 rounded-xl text-sm font-semibold transition-all ${view === 'pessoa' ? 'bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
         >
           Pessoa
         </button>
       </div>
       {view === 'semanal' && (
         <div className="flex items-center justify-center gap-4 mt-3">
-          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="p-4 rounded-2xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentWeek(w => Math.max(1, w - 1))} className="p-4 rounded-2xl bg-[#1A2540] border border-[#25324A]">
             <ChevronLeft className="w-5 h-5" />
           </button>
           <span className="text-base font-semibold">Semana {currentWeek}</span>
-          <button onClick={() => setCurrentWeek(w => w + 1)} className="p-4 rounded-2xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentWeek(w => w + 1)} className="p-4 rounded-2xl bg-[#1A2540] border border-[#25324A]">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
@@ -1020,7 +1020,7 @@ function PersonView({ events }: { events: ScheduleEvent[] }) {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setReordering(!reordering)}
-          className={`px-4 py-2 rounded-lg text-xs font-medium ${reordering ? 'bg-white text-black' : 'bg-[var(--accent)] text-[var(--muted-foreground)]'}`}
+          className={`px-4 py-2 rounded-lg text-xs font-medium ${reordering ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[var(--accent)] text-[var(--muted-foreground)]'}`}
         >
           {reordering ? 'Cancelar' : '↕ Reordenar'}
         </button>

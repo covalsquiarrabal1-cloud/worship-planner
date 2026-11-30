@@ -96,18 +96,18 @@ export default function NotificationListener() {
         setToast(null)
       }}
     >
-      <div className="max-w-sm mx-auto bg-[#1c2128] border border-[#58a6ff]/50 rounded-2xl p-4 shadow-xl shadow-[#58a6ff]/10 backdrop-blur-xl">
+      <div className="max-w-sm mx-auto bg-[#1A2540] border border-[#5EE6C0]/50 rounded-2xl p-4 shadow-xl shadow-[#5EE6C0]/10 backdrop-blur-xl">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#58a6ff]/20 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#5EE6C0]/20 flex items-center justify-center shrink-0">
             <span className="text-lg">🔔</span>
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-bold text-white truncate">{toast.title}</p>
-            <p className="text-xs text-[#8b949e] mt-0.5 line-clamp-2">{toast.body}</p>
+            <p className="text-xs text-[#94A3B8] mt-0.5 line-clamp-2">{toast.body}</p>
           </div>
           <button
             onClick={(e) => { e.stopPropagation(); setToast(null) }}
-            className="text-[#8b949e] hover:text-white text-lg leading-none"
+            className="text-[#94A3B8] hover:text-white text-lg leading-none"
           >
             ×
           </button>

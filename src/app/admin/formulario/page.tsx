@@ -180,7 +180,7 @@ export default function AdminFormularioPage() {
         <Link href="/admin/ministerios" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Ministérios
         </Link>
-        <Link href="/admin/formulario" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/formulario" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Formulário
         </Link>
       </div>
@@ -195,7 +195,7 @@ export default function AdminFormularioPage() {
 
       {/* Link do formulário */}
       <div className="card p-4 flex items-center gap-3">
-        <ClipboardList className="w-5 h-5 text-[#58a6ff] flex-shrink-0" />
+        <ClipboardList className="w-5 h-5 text-[#5EE6C0] flex-shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium">Link público:</p>
           <p className="text-xs text-[var(--muted-foreground)] truncate">
@@ -208,7 +208,7 @@ export default function AdminFormularioPage() {
             navigator.clipboard.writeText(url)
             alert('Link copiado!')
           }}
-          className="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[#58a6ff] transition-colors flex-shrink-0"
+          className="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[#5EE6C0] transition-colors flex-shrink-0"
         >
           Copiar
         </button>
@@ -219,7 +219,7 @@ export default function AdminFormularioPage() {
         <button
           onClick={() => setTab('visao')}
           className={`flex-1 py-6 rounded-xl text-sm font-semibold transition-colors text-center ${
-            tab === 'visao' ? 'bg-[#58a6ff] text-white' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'
+            tab === 'visao' ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'
           }`}
         >
           Visão Geral
@@ -227,7 +227,7 @@ export default function AdminFormularioPage() {
         <button
           onClick={() => setTab('gerenciar')}
           className={`flex-1 py-6 rounded-xl text-sm font-semibold transition-colors text-center ${
-            tab === 'gerenciar' ? 'bg-[#58a6ff] text-white' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'
+            tab === 'gerenciar' ? 'bg-[#5EE6C0] text-[#0B1220]' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'
           }`}
         >
           Gerenciar
@@ -239,7 +239,7 @@ export default function AdminFormularioPage() {
           {/* Resumo */}
           <div className="grid grid-cols-2 gap-3">
             <div className="card text-center py-5">
-              <p className="text-3xl font-bold text-[#58a6ff]">{stats.totalSignups}</p>
+              <p className="text-3xl font-bold text-[#5EE6C0]">{stats.totalSignups}</p>
               <p className="text-xs text-[var(--muted-foreground)] mt-1">Inscrições</p>
             </div>
             <div className="card text-center py-5">
@@ -293,14 +293,14 @@ export default function AdminFormularioPage() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium">{m.name}</span>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-[#58a6ff]">{m.total}</span>
+                      <span className="text-sm font-bold text-[#5EE6C0]">{m.total}</span>
                       <ChevronDown className={`w-4 h-4 text-[var(--muted-foreground)] transition-transform ${expandedMinistry === m.id ? 'rotate-180' : ''}`} />
                     </div>
                   </div>
                   {/* Barra de proporção */}
                   <div className="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#58a6ff] transition-all"
+                      className="h-full rounded-full bg-[#5EE6C0] transition-all"
                       style={{ width: `${(m.total / maxCount) * 100}%` }}
                     />
                   </div>
@@ -342,7 +342,7 @@ export default function AdminFormularioPage() {
                               }
                             }}
                             className={`px-2 py-0.5 rounded-full font-semibold cursor-pointer hover:opacity-80 transition-opacity ${
-                              member.role === 'lider' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#58a6ff]/20 text-[#58a6ff]'
+                              member.role === 'lider' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#5EE6C0]/20 text-[#5EE6C0]'
                             }`}
                           >
                             {member.role === 'lider' ? 'Líder' : 'Membro'}
@@ -408,7 +408,7 @@ export default function AdminFormularioPage() {
                     <p className="text-sm font-medium">{s.name}</p>
                     <p className="text-xs text-[var(--muted-foreground)]">{formatDate(s.created_at)}</p>
                   </div>
-                  <span className="text-xs px-2 py-1 rounded-lg bg-[#58a6ff]/10 text-[#58a6ff] font-semibold">
+                  <span className="text-xs px-2 py-1 rounded-lg bg-[#5EE6C0]/10 text-[#5EE6C0] font-semibold">
                     {s.ministry_count} {s.ministry_count === 1 ? 'ministério' : 'ministérios'}
                   </span>
                 </div>
@@ -453,7 +453,7 @@ export default function AdminFormularioPage() {
           <div className="flex justify-end">
             <button
               onClick={() => setShowAdd(!showAdd)}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#58a6ff] text-white text-sm font-semibold hover:bg-[#4c94e0] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5EE6C0] text-[#0B1220] text-sm font-semibold hover:bg-[#4CD4AE] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Novo
@@ -497,13 +497,13 @@ export default function AdminFormularioPage() {
                 <button
                   onClick={addMinistry}
                   disabled={saving || !newName.trim()}
-                  className="px-4 py-2 rounded-xl bg-[#58a6ff] text-white text-sm font-semibold hover:bg-[#4c94e0] disabled:opacity-50 flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl bg-[#5EE6C0] text-[#0B1220] text-sm font-semibold hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center gap-2"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Adicionar'}
                 </button>
                 <button
                   onClick={() => { setShowAdd(false); setNewName(''); setNewSlug('') }}
-                  className="px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm hover:border-[#58a6ff] transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm hover:border-[#5EE6C0] transition-colors"
                 >
                   Cancelar
                 </button>
@@ -538,10 +538,10 @@ export default function AdminFormularioPage() {
                             <option value="Outros">Outros</option>
                           </select>
                           <div className="flex gap-2">
-                            <button onClick={saveEditMinistry} disabled={saving} className="flex-1 bg-[#58a6ff] text-white py-2 rounded-xl text-sm font-medium">
+                            <button onClick={saveEditMinistry} disabled={saving} className="flex-1 bg-[#5EE6C0] text-[#0B1220] py-2 rounded-xl text-sm font-medium">
                               {saving ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Salvar'}
                             </button>
-                            <button onClick={() => setEditingMinistry(null)} className="px-4 py-2 text-[#8b949e] text-sm">Cancelar</button>
+                            <button onClick={() => setEditingMinistry(null)} className="px-4 py-2 text-[#94A3B8] text-sm">Cancelar</button>
                           </div>
                         </div>
                       ) : (
@@ -551,7 +551,7 @@ export default function AdminFormularioPage() {
                             <span className="text-xs text-[var(--muted-foreground)] ml-2">/{m.slug}</span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <button onClick={() => startEditMinistry(m)} className="p-2 rounded-lg text-[#58a6ff] hover:bg-[#58a6ff]/10 transition-colors">
+                            <button onClick={() => startEditMinistry(m)} className="p-2 rounded-lg text-[#5EE6C0] hover:bg-[#5EE6C0]/10 transition-colors">
                               <Pencil className="w-4 h-4" />
                             </button>
                             <button

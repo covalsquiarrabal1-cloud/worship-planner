@@ -25,7 +25,7 @@ export function AdminBottomNav() {
   ]
 
   return (
-    <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, width: '100%', overflow: 'hidden', zIndex: 50 }} className="bg-[#161b22] border-t border-[#30363d]">
+    <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, width: '100%', overflow: 'hidden', zIndex: 50 }} className="bg-[#131C2E] border-t border-[#25324A]">
       <div className="max-w-5xl mx-auto flex items-center justify-around py-3">
         {items.map((item) => {
           const escalasSubPaths = ['/admin/membros', '/admin/musicas', '/admin/minha-escala', '/admin/escala']
@@ -46,10 +46,10 @@ export function AdminBottomNav() {
               key={item.href}
               href={item.href}
               onClick={() => playClick()}
-              className={`flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[52px] px-2 py-1.5 rounded-2xl transition-all active:scale-90 active:bg-[#58a6ff]/20 ${
+              className={`flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[52px] px-2 py-1.5 rounded-2xl transition-all active:scale-90 active:bg-[#5EE6C0]/20 ${
                 isActive
-                  ? 'text-[#58a6ff] bg-[#58a6ff]/15 shadow-[0_0_12px_rgba(88,166,255,0.25)]'
-                  : 'text-[#8b949e]'
+                  ? 'text-[#5EE6C0] bg-[#5EE6C0]/15 shadow-[0_0_12px_rgba(94,230,192,0.25)]'
+                  : 'text-[#94A3B8]'
               }`}
             >
               {item.icon}
@@ -80,7 +80,7 @@ export function MemberBottomNav({ showMusicas = false, showAllSchedules = false,
   ]
 
   return (
-    <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, width: '100%', overflow: 'hidden', zIndex: 50 }} className="bg-[#161b22] border-t border-[#30363d]">
+    <nav style={{ position: 'fixed', bottom: 0, left: 0, right: 0, width: '100%', overflow: 'hidden', zIndex: 50 }} className="bg-[#131C2E] border-t border-[#25324A]">
       <div className="max-w-5xl mx-auto flex items-center justify-around py-4">
         {items.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
@@ -89,8 +89,8 @@ export function MemberBottomNav({ showMusicas = false, showAllSchedules = false,
               key={item.href}
               href={item.href}
               onClick={() => playClick()}
-              className={`flex flex-col items-center justify-center gap-1.5 min-w-[60px] min-h-[56px] px-4 py-2 rounded-2xl transition-all active:scale-90 active:bg-[#58a6ff]/20 ${
-                isActive ? 'text-[#58a6ff] bg-[#58a6ff]/10' : 'text-[#8b949e]'
+              className={`flex flex-col items-center justify-center gap-1.5 min-w-[60px] min-h-[56px] px-4 py-2 rounded-2xl transition-all active:scale-90 active:bg-[#5EE6C0]/20 ${
+                isActive ? 'text-[#5EE6C0] bg-[#5EE6C0]/10' : 'text-[#94A3B8]'
               }`}
             >
               <span className="w-7 h-7 flex items-center justify-center">{item.icon}</span>

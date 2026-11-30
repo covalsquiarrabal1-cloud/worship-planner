@@ -149,7 +149,7 @@ export default function GerarEscalaMinisterioPage() {
     <div className="max-w-2xl mx-auto space-y-5">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <Link href={`/admin/ministerios/${slug}`} className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <Link href={`/admin/ministerios/${slug}`} className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
@@ -160,9 +160,9 @@ export default function GerarEscalaMinisterioPage() {
 
       {/* Members info */}
       {membersCount !== null && (
-        <div className={`card text-sm ${membersCount === 0 ? 'border-[#f85149]/40' : ''}`}>
+        <div className={`card text-sm ${membersCount === 0 ? 'border-[#F87171]/40' : ''}`}>
           {membersCount === 0 ? (
-            <p className="text-[#f85149]">⚠️ Nenhum membro cadastrado. <Link href={`/admin/ministerios/${slug}`} className="underline">Adicione membros</Link> antes de gerar.</p>
+            <p className="text-[#F87171]">⚠️ Nenhum membro cadastrado. <Link href={`/admin/ministerios/${slug}`} className="underline">Adicione membros</Link> antes de gerar.</p>
           ) : (
             <p className="text-[var(--muted-foreground)]">👥 {membersCount} membro{membersCount > 1 ? 's' : ''} disponíve{membersCount > 1 ? 'is' : 'l'} para escalar.</p>
           )}
@@ -171,11 +171,11 @@ export default function GerarEscalaMinisterioPage() {
 
       {/* Month Navigation */}
       <div className="flex items-center justify-between">
-        <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ChevronLeft className="w-5 h-5" />
         </button>
         <span className="text-base font-semibold capitalize">{format(currentDate, 'MMMM yyyy', { locale: ptBR })}</span>
-        <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+        <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
@@ -194,10 +194,10 @@ export default function GerarEscalaMinisterioPage() {
         <>
           {/* Select/Deselect all */}
           <div className="flex gap-2">
-            <button onClick={selectAll} className="flex-1 py-2 rounded-xl text-xs font-medium bg-[#1c2128] border border-[#30363d] hover:border-[#58a6ff] transition-colors">
+            <button onClick={selectAll} className="flex-1 py-2 rounded-xl text-xs font-medium bg-[#1A2540] border border-[#25324A] hover:border-[#5EE6C0] transition-colors">
               Selecionar Todos
             </button>
-            <button onClick={deselectAll} className="flex-1 py-2 rounded-xl text-xs font-medium bg-[#1c2128] border border-[#30363d] hover:border-[#f85149] transition-colors">
+            <button onClick={deselectAll} className="flex-1 py-2 rounded-xl text-xs font-medium bg-[#1A2540] border border-[#25324A] hover:border-[#F87171] transition-colors">
               Desmarcar Todos
             </button>
           </div>
@@ -209,16 +209,16 @@ export default function GerarEscalaMinisterioPage() {
                 <div
                   key={day.uid}
                   className={`card flex items-center gap-3 cursor-pointer transition-all ${
-                    day.selected ? 'border-[#58a6ff]/50' : 'opacity-50'
+                    day.selected ? 'border-[#5EE6C0]/50' : 'opacity-50'
                   }`}
                   onClick={() => toggleDay(day.uid)}
                 >
                   {/* Checkbox */}
                   <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
-                    day.selected ? 'bg-[#58a6ff] border-[#58a6ff]' : 'border-[#30363d]'
+                    day.selected ? 'bg-[#5EE6C0] border-[#5EE6C0]' : 'border-[#25324A]'
                   }`}>
                     {day.selected && (
-                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <svg className="w-3 h-3 text-[#0B1220]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     )}
@@ -241,7 +241,7 @@ export default function GerarEscalaMinisterioPage() {
                     <select
                       value={day.numCelebrations}
                       onChange={(e) => updateCelebrations(day.uid, parseInt(e.target.value))}
-                      className="text-xs w-14 bg-[#1c2128] border border-[#30363d] rounded-lg px-1 py-1"
+                      className="text-xs w-14 bg-[#1A2540] border border-[#25324A] rounded-lg px-1 py-1"
                     >
                       <option value={1}>1</option>
                       <option value={2}>2</option>
@@ -258,7 +258,7 @@ export default function GerarEscalaMinisterioPage() {
             <button
               onClick={generate}
               disabled={generating || membersCount === 0}
-              className="w-full bg-[#58a6ff] text-white font-semibold py-4 rounded-2xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4c94e0] transition-colors shadow-lg shadow-[#58a6ff]/20"
+              className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-4 rounded-2xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4CD4AE] transition-colors shadow-lg shadow-[#5EE6C0]/20"
             >
               {generating ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /> Gerando...</>

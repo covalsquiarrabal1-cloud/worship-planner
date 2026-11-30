@@ -143,7 +143,7 @@ export default function EventDetailPage() {
           <h3 className="font-semibold text-sm text-[var(--muted-foreground)] uppercase tracking-wide">Louvores</h3>
           <button
             onClick={() => setShowSongForm(true)}
-            className="flex items-center gap-1.5 text-sm bg-white text-black font-medium px-3 py-1.5 rounded-lg hover:bg-gray-100"
+            className="flex items-center gap-1.5 text-sm bg-[#5EE6C0] text-[#0B1220] font-medium px-3 py-1.5 rounded-lg hover:bg-[#4CD4AE]"
           >
             <Plus className="w-3.5 h-3.5" />
             Adicionar
@@ -331,7 +331,7 @@ function SongForm({
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-white text-black font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center text-sm hover:bg-gray-100"
+            className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center text-sm hover:bg-[#4CD4AE]"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar Louvor'}
           </button>

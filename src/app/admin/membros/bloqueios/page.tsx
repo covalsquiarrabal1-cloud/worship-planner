@@ -54,7 +54,7 @@ export default function BloqueiosPage() {
         <h2 className="text-xl font-bold">Bloqueios Específicos</h2>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-1 bg-white text-black font-semibold px-3 py-2 rounded-lg text-sm"
+          className="flex items-center gap-1 bg-[#5EE6C0] text-[#0B1220] font-semibold px-3 py-2 rounded-lg text-sm"
         >
           <Plus className="w-4 h-4" />
           Novo
@@ -200,7 +200,7 @@ function BlockForm({
           <button
             type="submit"
             disabled={loading || selectedMembers.length === 0}
-            className="w-full bg-white text-black font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center"
+            className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Salvar Bloqueio'}
           </button>

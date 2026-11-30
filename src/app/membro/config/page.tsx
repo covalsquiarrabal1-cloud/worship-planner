@@ -69,7 +69,7 @@ export default function ConfigStaffPage() {
       {/* Funções */}
       <section className="space-y-3">
         <h3 className="font-semibold flex items-center gap-2 text-base">
-          <Tag className="w-5 h-5 text-[#58a6ff]" />
+          <Tag className="w-5 h-5 text-[#5EE6C0]" />
           Funções (Cargos)
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ export default function ConfigStaffPage() {
         <div className="space-y-2">
           {ministries.map(m => (
             <div key={m.id} className="card flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#1c2128] border border-[#30363d] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-[#1A2540] border border-[#25324A] flex items-center justify-center shrink-0">
                 <img src={getMinistryIcon3D(m.slug)} alt={m.name} className="w-6 h-6 object-contain" />
               </div>
               <div className="flex-1 min-w-0">
@@ -134,7 +134,7 @@ export default function ConfigStaffPage() {
           <div className="card">
             <p className="text-sm italic text-[var(--foreground)]">&ldquo;{verse.text}&rdquo;</p>
             {verse.reference && (
-              <p className="text-xs text-[#58a6ff] mt-2 font-medium">— {verse.reference}</p>
+              <p className="text-xs text-[#5EE6C0] mt-2 font-medium">— {verse.reference}</p>
             )}
           </div>
         </section>

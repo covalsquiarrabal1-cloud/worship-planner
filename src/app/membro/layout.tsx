@@ -66,7 +66,7 @@ export default async function MemberLayout({
         <div className="px-6 pt-3">
           <Link
             href="/lider"
-            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#58a6ff]/10 border border-[#58a6ff]/30 text-[#58a6ff] text-sm font-medium hover:bg-[#58a6ff]/20 transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#5EE6C0]/10 border border-[#5EE6C0]/30 text-[#5EE6C0] text-sm font-medium hover:bg-[#5EE6C0]/20 transition-colors"
           >
             ⚙️ Gerenciar Ministério
           </Link>

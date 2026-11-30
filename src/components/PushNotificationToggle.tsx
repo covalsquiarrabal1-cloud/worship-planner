@@ -106,7 +106,7 @@ export default function PushNotificationToggle() {
         className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
           subscribed
             ? 'bg-green-500/10 text-green-400 border border-green-500/30'
-            : 'bg-[#58a6ff] text-white'
+            : 'bg-[#5EE6C0] text-[#0B1220]'
         }`}
       >
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : subscribed ? 'Ativado ✓' : 'Ativar'}

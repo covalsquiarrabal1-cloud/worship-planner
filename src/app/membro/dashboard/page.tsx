@@ -45,12 +45,12 @@ export default function DashboardStaffPage() {
       {/* 2x2 Grid */}
       <div className="grid grid-cols-2 gap-4 relative">
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" style={{ overflow: 'visible' }}>
-          <line x1="46%" y1="25%" x2="54%" y2="25%" stroke="#58a6ff" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
-          <line x1="46%" y1="75%" x2="54%" y2="75%" stroke="#58a6ff" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
-          <line x1="25%" y1="46%" x2="25%" y2="54%" stroke="#58a6ff" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
-          <line x1="75%" y1="46%" x2="75%" y2="54%" stroke="#58a6ff" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
-          <line x1="42%" y1="44%" x2="58%" y2="56%" stroke="#58a6ff" strokeWidth="1.5" strokeDasharray="4 10" className="animate-border-flow" opacity="0.3" />
-          <line x1="58%" y1="44%" x2="42%" y2="56%" stroke="#58a6ff" strokeWidth="1.5" strokeDasharray="4 10" className="animate-border-flow" opacity="0.3" />
+          <line x1="46%" y1="25%" x2="54%" y2="25%" stroke="#5EE6C0" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
+          <line x1="46%" y1="75%" x2="54%" y2="75%" stroke="#5EE6C0" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
+          <line x1="25%" y1="46%" x2="25%" y2="54%" stroke="#5EE6C0" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
+          <line x1="75%" y1="46%" x2="75%" y2="54%" stroke="#5EE6C0" strokeWidth="2" strokeDasharray="6 8" className="animate-border-flow" opacity="0.5" />
+          <line x1="42%" y1="44%" x2="58%" y2="56%" stroke="#5EE6C0" strokeWidth="1.5" strokeDasharray="4 10" className="animate-border-flow" opacity="0.3" />
+          <line x1="58%" y1="44%" x2="42%" y2="56%" stroke="#5EE6C0" strokeWidth="1.5" strokeDasharray="4 10" className="animate-border-flow" opacity="0.3" />
         </svg>
 
         {cards.map((card) => (
@@ -61,7 +61,7 @@ export default function DashboardStaffPage() {
             style={{ aspectRatio: '3/4' }}
           >
             <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': card.color } as React.CSSProperties} />
-            <div className="absolute inset-[2px] rounded-[14px] bg-[#0d1117]" />
+            <div className="absolute inset-[2px] rounded-[14px] bg-[#0F1829]" />
             <div className="relative h-full flex flex-col items-center justify-center p-4 gap-3">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: `${card.color}20` }}>
                 <span style={{ color: card.color }}>{card.icon}</span>
@@ -85,7 +85,7 @@ export default function DashboardStaffPage() {
             onClick={e => e.stopPropagation()}
             style={{ border: `1.5px solid ${cards.find(c => c.id === expanded)?.color}40` }}
           >
-            <div className="bg-[#0d1117] px-7 py-5 border-b border-[var(--border)] flex items-center justify-between">
+            <div className="bg-[#0F1829] px-7 py-5 border-b border-[var(--border)] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${cards.find(c => c.id === expanded)?.color}20` }}>
                   <span style={{ color: cards.find(c => c.id === expanded)?.color }}>
@@ -102,18 +102,18 @@ export default function DashboardStaffPage() {
               </button>
             </div>
 
-            <div className="bg-[#0d1117] px-7 py-5 overflow-y-auto max-h-[55vh]">
+            <div className="bg-[#0F1829] px-7 py-5 overflow-y-auto max-h-[55vh]">
               {expanded === 'ministerios' && (
                 <div className="space-y-1.5">
                   {data.ministryCounts.map(m => (
                     <div key={m.id} className="flex items-center justify-between py-2.5 px-4 rounded-xl hover:bg-[var(--accent)] transition-colors">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-[#1c2128] border border-[#30363d] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-[#1A2540] border border-[#25324A] flex items-center justify-center">
                           <img src={getMinistryIcon3D(m.slug)} alt={m.name} className="w-5 h-5 object-contain" />
                         </div>
                         <span className="text-sm font-medium">{m.name}</span>
                       </div>
-                      <span className="text-sm font-bold text-[#58a6ff]">{m.count}</span>
+                      <span className="text-sm font-bold text-[#5EE6C0]">{m.count}</span>
                     </div>
                   ))}
                 </div>

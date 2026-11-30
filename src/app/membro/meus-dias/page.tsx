@@ -304,7 +304,7 @@ function MinistryDayCard({ item }: { item: UnifiedDay }) {
 
   return (
     <div className={`card relative ${isPast ? 'opacity-50' : ''}`}>
-      <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': isPast ? '#666' : '#58a6ff' } as React.CSSProperties} />
+      <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': isPast ? '#666' : '#5EE6C0' } as React.CSSProperties} />
       <div className="relative flex items-center gap-3">
         <div className="w-12 h-12 rounded-lg bg-[var(--accent)] flex flex-col items-center justify-center shrink-0">
           <span className="text-lg font-bold">
@@ -318,7 +318,7 @@ function MinistryDayCard({ item }: { item: UnifiedDay }) {
           <p className={`font-medium ${isPast ? 'text-[var(--muted-foreground)]' : 'text-green-400'}`}>{item.scaleName}</p>
           <div className="flex items-center gap-1.5">
             <span className="text-sm">{icon}</span>
-            <span className={`text-xs font-medium ${isPast ? 'text-[var(--muted-foreground)]' : 'text-[#58a6ff]'}`}>{item.ministryName}</span>
+            <span className={`text-xs font-medium ${isPast ? 'text-[var(--muted-foreground)]' : 'text-[#5EE6C0]'}`}>{item.ministryName}</span>
           </div>
         </div>
         {timeLabel && (

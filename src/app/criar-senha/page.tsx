@@ -188,7 +188,7 @@ export default function CriarSenhaPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#58a6ff] text-white font-bold py-5 rounded-2xl hover:bg-[#4c94e0] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
+              className="w-full bg-[#5EE6C0] text-[#0B1220] font-bold py-5 rounded-2xl hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center justify-center gap-2 text-lg transition-all"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Salvar nova senha'}
             </button>

@@ -251,7 +251,7 @@ export default function GerarEscalaPage() {
           <p className="text-sm text-[var(--muted-foreground)]">
             Nenhum dia selecionado. Volte ao calendário e selecione os dias desejados.
           </p>
-          <Link href="/admin" className="inline-block mt-4 text-sm bg-white text-black font-medium px-5 py-2.5 rounded-lg hover:bg-gray-100">
+          <Link href="/admin" className="inline-block mt-4 text-sm bg-[#5EE6C0] text-[#0B1220] font-medium px-5 py-2.5 rounded-lg hover:bg-[#4CD4AE]">
             Voltar ao Calendário
           </Link>
         </div>
@@ -278,7 +278,7 @@ export default function GerarEscalaPage() {
         <button
           onClick={generateSchedule}
           disabled={generating || selectedDays.length === 0}
-          className="flex-1 bg-white text-black font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-gray-100 transition-colors"
+          className="flex-1 bg-[#5EE6C0] text-[#0B1220] font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#4CD4AE] transition-colors"
         >
           {generating ? (
             <>
@@ -305,7 +305,7 @@ export default function GerarEscalaPage() {
       <button
         onClick={appendToSchedule}
         disabled={generating || selectedDays.length === 0}
-        className="w-full bg-[#1c2128] border border-[#58a6ff] text-[#58a6ff] font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#58a6ff]/10 transition-colors"
+        className="w-full bg-[#1A2540] border border-[#5EE6C0] text-[#5EE6C0] font-semibold py-3 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm hover:bg-[#5EE6C0]/10 transition-colors"
       >
         <Plus className="w-4 h-4" />
         Incluir na Escala Existente
@@ -326,7 +326,7 @@ export default function GerarEscalaPage() {
           <button
             onClick={addQuickName}
             disabled={!newQuickName.trim()}
-            className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium disabled:opacity-40 hover:bg-gray-100 shrink-0"
+            className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium disabled:opacity-40 hover:bg-[#4CD4AE] shrink-0"
           >
             <Plus className="w-4 h-4" />
           </button>

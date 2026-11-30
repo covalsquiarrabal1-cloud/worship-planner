@@ -145,7 +145,7 @@ export default function EquipesPage() {
       <button
         onClick={saveRoles}
         disabled={saving || !hasChanges}
-        className="w-full bg-[#58a6ff] text-white font-semibold py-3.5 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm"
+        className="w-full bg-[#5EE6C0] text-[#0B1220] font-semibold py-3.5 rounded-xl disabled:opacity-40 flex items-center justify-center gap-2 text-sm"
       >
         {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         {hasChanges ? 'Salvar Funções' : 'Nenhuma alteração'}

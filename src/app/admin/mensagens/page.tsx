@@ -157,7 +157,7 @@ export default function MensagensPage() {
         <Link href="/admin/minha-escala" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Minha Escala
         </Link>
-        <Link href="/admin/mensagens" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/mensagens" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           💬 Mensagens
         </Link>
       </div>
@@ -237,7 +237,7 @@ export default function MensagensPage() {
                 alert('Erro: ' + (notifData.error || 'Falha ao enviar'))
               }
             }}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#58a6ff] text-white text-sm font-semibold hover:bg-[#4c94e0] transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#5EE6C0] text-[#0B1220] text-sm font-semibold hover:bg-[#4CD4AE] transition-colors"
           >
             🔔 Notificar Todos
           </button>
@@ -247,7 +247,7 @@ export default function MensagensPage() {
       {/* Template toggle */}
       <button
         onClick={() => setShowTemplate(!showTemplate)}
-        className="text-xs text-[#58a6ff] hover:underline"
+        className="text-xs text-[#5EE6C0] hover:underline"
       >
         {showTemplate ? 'Ocultar modelo' : '✏️ Editar modelo da mensagem'}
       </button>

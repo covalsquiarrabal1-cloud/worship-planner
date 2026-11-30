@@ -64,7 +64,7 @@ export default function MinisterioMembroPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <Mic className="w-5 h-5 text-[#58a6ff]" />
+        <Mic className="w-5 h-5 text-[#5EE6C0]" />
         <h2 className="text-xl font-bold">Minha Escala - Ministérios</h2>
       </div>
       <p className="text-sm text-[var(--muted-foreground)]">

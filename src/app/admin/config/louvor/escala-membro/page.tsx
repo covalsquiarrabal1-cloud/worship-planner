@@ -157,7 +157,7 @@ export default function EscalaMembroPage() {
             </div>
             <button
               onClick={() => setSelectedMember('')}
-              className="text-xs text-[#58a6ff] hover:underline"
+              className="text-xs text-[#5EE6C0] hover:underline"
             >
               Trocar
             </button>
@@ -207,14 +207,14 @@ export default function EscalaMembroPage() {
                     const md = item.ministry
                     return (
                       <div key={`m-${idx}`} className="card relative">
-                        <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': '#58a6ff' } as React.CSSProperties} />
+                        <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': '#5EE6C0' } as React.CSSProperties} />
                         <div className="relative flex items-center gap-3">
                           <div className="shrink-0 text-center min-w-[50px]">
                             <p className="text-lg font-bold">{format(new Date(md.event_date + 'T12:00:00'), 'dd')}</p>
                             <p className="text-[10px] text-[var(--muted-foreground)] capitalize">{md.day_of_week}</p>
                           </div>
                           <div className="flex-1 border-l border-[var(--border)] pl-3">
-                            <p className="font-bold text-[#58a6ff]">{md.scale_name || '-'}</p>
+                            <p className="font-bold text-[#5EE6C0]">{md.scale_name || '-'}</p>
                             <p className="text-xs text-[var(--muted-foreground)]">⛪ {md.ministry_name}</p>
                           </div>
                         </div>

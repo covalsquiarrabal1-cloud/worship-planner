@@ -148,7 +148,7 @@ export default function MinhaEscalaPage() {
         <Link href="/admin/musicas" className="px-4 py-2 rounded-xl text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--card)] border border-[var(--border)]">
           Músicas
         </Link>
-        <Link href="/admin/minha-escala" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#58a6ff] text-white shadow-[0_2px_8px_rgba(88,166,255,0.3)]">
+        <Link href="/admin/minha-escala" className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5EE6C0] text-[#0B1220] shadow-[0_2px_8px_rgba(94,230,192,0.3)]">
           Minha Escala
         </Link>
       </div>
@@ -204,7 +204,7 @@ export default function MinhaEscalaPage() {
                 className={`card relative flex items-center gap-4 ${day.type === 'louvor' ? 'cursor-pointer active:scale-[0.98] transition-transform' : ''}`}
                 onClick={() => openEventDetail(day)}
               >
-                <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': day.type === 'louvor' ? '#22c55e' : '#58a6ff' } as React.CSSProperties} />
+                <div className="absolute inset-0 rounded-2xl border-flow-card" style={{ '--flow-color': day.type === 'louvor' ? '#22c55e' : '#5EE6C0' } as React.CSSProperties} />
                 <div className="relative flex items-center gap-4 w-full">
                 {/* Date */}
                 <div className="shrink-0 text-center min-w-[50px]">
@@ -214,7 +214,7 @@ export default function MinhaEscalaPage() {
 
                 {/* Details */}
                 <div className="flex-1 border-l border-[var(--border)] pl-4">
-                  <p className="text-sm font-semibold text-[#58a6ff]">{day.scaleName}</p>
+                  <p className="text-sm font-semibold text-[#5EE6C0]">{day.scaleName}</p>
                   <p className="text-xs text-[var(--muted-foreground)]">
                     {day.type === 'louvor'
                       ? `🎵 Louvor · ${roleLabels[day.role] || day.role}`

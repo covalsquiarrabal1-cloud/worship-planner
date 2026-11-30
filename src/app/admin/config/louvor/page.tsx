@@ -121,7 +121,7 @@ export default function ConfigLouvorPage() {
         </Link>
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <Settings className="w-5 h-5 text-[#58a6ff]" />
+            <Settings className="w-5 h-5 text-[#5EE6C0]" />
             Configuração do Louvor
           </h2>
           <p className="text-xs text-[var(--muted-foreground)]">Instrumentos, padrão de banda, escalas por dia e tipos</p>
@@ -160,7 +160,7 @@ export default function ConfigLouvorPage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold flex items-center gap-2 text-base"><Guitar className="w-5 h-5" /> Instrumentos</h3>
-          <button onClick={() => setShowInstrumentForm(true)} className="flex items-center gap-1.5 bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-gray-100"><Plus className="w-4 h-4" /> Novo</button>
+          <button onClick={() => setShowInstrumentForm(true)} className="flex items-center gap-1.5 bg-[#5EE6C0] text-[#0B1220] font-semibold px-4 py-2 rounded-lg text-sm hover:bg-[#4CD4AE]"><Plus className="w-4 h-4" /> Novo</button>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {instruments.map((instr) => (
@@ -173,7 +173,7 @@ export default function ConfigLouvorPage() {
         {showInstrumentForm && (
           <form onSubmit={addInstrument} className="card flex gap-3">
             <input type="text" value={newInstrumentName} onChange={(e) => setNewInstrumentName(e.target.value)} placeholder="Nome do instrumento" required className="flex-1" autoFocus />
-            <button type="submit" className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium">Salvar</button>
+            <button type="submit" className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium">Salvar</button>
             <button type="button" onClick={() => setShowInstrumentForm(false)} className="p-2 text-[var(--muted-foreground)]"><X className="w-4 h-4" /></button>
           </form>
         )}
@@ -183,7 +183,7 @@ export default function ConfigLouvorPage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold flex items-center gap-2 text-base"><Users className="w-5 h-5" /> Padrão de Banda</h3>
-          <button onClick={() => setShowPatternForm(true)} className="flex items-center gap-1.5 bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-gray-100"><Plus className="w-4 h-4" /> Novo</button>
+          <button onClick={() => setShowPatternForm(true)} className="flex items-center gap-1.5 bg-[#5EE6C0] text-[#0B1220] font-semibold px-4 py-2 rounded-lg text-sm hover:bg-[#4CD4AE]"><Plus className="w-4 h-4" /> Novo</button>
         </div>
         <p className="text-sm text-[var(--muted-foreground)]">Defina a formação padrão para geração automática de escalas.</p>
         <div className="space-y-2">
@@ -238,7 +238,7 @@ export default function ConfigLouvorPage() {
             )
           })}
         </div>
-        <button onClick={saveDayDefaults} disabled={savingDefaults} className="bg-white text-black font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-gray-100 disabled:opacity-50 flex items-center gap-2">
+        <button onClick={saveDayDefaults} disabled={savingDefaults} className="bg-[#5EE6C0] text-[#0B1220] font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center gap-2">
           {savingDefaults ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar Padrões'}
         </button>
       </section>
@@ -247,7 +247,7 @@ export default function ConfigLouvorPage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold flex items-center gap-2 text-base"><Tag className="w-5 h-5" /> Tipos de Escala</h3>
-          <button onClick={() => setShowScaleForm(true)} className="flex items-center gap-1.5 bg-white text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-gray-100"><Plus className="w-4 h-4" /> Novo</button>
+          <button onClick={() => setShowScaleForm(true)} className="flex items-center gap-1.5 bg-[#5EE6C0] text-[#0B1220] font-semibold px-4 py-2 rounded-lg text-sm hover:bg-[#4CD4AE]"><Plus className="w-4 h-4" /> Novo</button>
         </div>
         <div className="space-y-2">
           {scaleTypes.map((st) => (
@@ -276,7 +276,7 @@ export default function ConfigLouvorPage() {
         {showScaleForm && (
           <form onSubmit={addScaleType} className="card flex gap-3">
             <input type="text" value={newScaleName} onChange={(e) => setNewScaleName(e.target.value)} placeholder="Nome (ex: ALIVE, CELEBRAÇÃO)" required className="flex-1" autoFocus />
-            <button type="submit" className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium">Salvar</button>
+            <button type="submit" className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium">Salvar</button>
             <button type="button" onClick={() => setShowScaleForm(false)} className="p-2 text-[var(--muted-foreground)]"><X className="w-4 h-4" /></button>
           </form>
         )}
@@ -355,7 +355,7 @@ function BandPatternForm({ instruments, onClose, onSave, nextOrder }: { instrume
         )}
       </div>
       <div className="flex gap-2">
-        <button type="submit" disabled={saving} className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium disabled:opacity-50">{saving ? 'Salvando...' : 'Adicionar'}</button>
+        <button type="submit" disabled={saving} className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium disabled:opacity-50">{saving ? 'Salvando...' : 'Adicionar'}</button>
         <button type="button" onClick={onClose} className="px-4 py-2 text-[var(--muted-foreground)] text-sm">Cancelar</button>
       </div>
     </form>
@@ -388,7 +388,7 @@ function ScaleTypeEditForm({ scaleType, onClose, onSave }: { scaleType: ScaleTyp
   }
 
   return (
-    <div className="card space-y-3 border-[#58a6ff]/30">
+    <div className="card space-y-3 border-[#5EE6C0]/30">
       <p className="text-sm font-medium">Editar: {scaleType.name}</p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
@@ -407,7 +407,7 @@ function ScaleTypeEditForm({ scaleType, onClose, onSave }: { scaleType: ScaleTyp
         </div>
         {error && <p className="text-xs text-red-400">{error}</p>}
         <div className="flex gap-2">
-          <button type="submit" disabled={saving} className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium disabled:opacity-50">{saving ? 'Salvando...' : 'Salvar'}</button>
+          <button type="submit" disabled={saving} className="px-4 py-2 bg-[#5EE6C0] text-[#0B1220] rounded-lg text-sm font-medium disabled:opacity-50">{saving ? 'Salvando...' : 'Salvar'}</button>
           <button type="button" onClick={onClose} className="px-4 py-2 text-[var(--muted-foreground)] text-sm">Cancelar</button>
         </div>
       </form>
@@ -439,7 +439,7 @@ function PrivacyToggle() {
   if (loading) return <Loader2 className="w-5 h-5 animate-spin" />
 
   return (
-    <button onClick={toggle} disabled={saving} className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${enabled ? 'bg-[#58a6ff]' : 'bg-[#30363d]'}`}>
+    <button onClick={toggle} disabled={saving} className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${enabled ? 'bg-[#5EE6C0]' : 'bg-[#25324A]'}`}>
       <span className={`absolute top-1 w-5 h-5 rounded-full bg-white transition-transform ${enabled ? 'left-6' : 'left-1'}`} />
     </button>
   )

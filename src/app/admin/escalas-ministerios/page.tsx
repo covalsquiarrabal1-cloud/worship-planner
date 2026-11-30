@@ -135,7 +135,7 @@ export default function EscalasMinisteriosAdminPage() {
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
           </div>
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1c2128] via-[#161b22] to-[#0d1117] border border-[var(--border)] rounded-2xl" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1A2540] via-[#131C2E] to-[#0F1829] border border-[var(--border)] rounded-2xl" />
         )}
 
         {/* Grid of ministry icons - grouped */}
@@ -174,7 +174,7 @@ export default function EscalasMinisteriosAdminPage() {
                         <div className={`relative w-[60px] h-[60px] rounded-[14px] flex items-center justify-center shadow-lg transition-all ${
                           ministriesWithSchedule.has(m.id)
                             ? ''
-                            : 'bg-[#1c2128]/80 border border-[#30363d]/60 hover:border-[#58a6ff]/50'
+                            : 'bg-[#1A2540]/80 border border-[#25324A]/60 hover:border-[#5EE6C0]/50'
                         }`}>
                           {ministriesWithSchedule.has(m.id) && (
                             <div className="absolute inset-[-2px] rounded-[16px] animate-spin-slow" style={{
@@ -187,7 +187,7 @@ export default function EscalasMinisteriosAdminPage() {
                             }} />
                           )}
                           <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                            ministriesWithSchedule.has(m.id) ? 'bg-[#1c2128]' : ''
+                            ministriesWithSchedule.has(m.id) ? 'bg-[#1A2540]' : ''
                           }`}>
                             <img src={getMinistryIcon3D(m.slug)} alt={m.name} className="w-[36px] h-[36px] object-contain" />
                           </div>
@@ -205,7 +205,7 @@ export default function EscalasMinisteriosAdminPage() {
                         <div className={`relative w-[60px] h-[60px] rounded-[14px] flex items-center justify-center shadow-lg transition-all ${
                           ministriesWithSchedule.has(m.id)
                             ? 'glow-border-green'
-                            : 'bg-[#1c2128]/80 border border-[#30363d]/60 hover:border-[#58a6ff]/50'
+                            : 'bg-[#1A2540]/80 border border-[#25324A]/60 hover:border-[#5EE6C0]/50'
                         }`}>
                           {ministriesWithSchedule.has(m.id) && (
                             <div className="absolute inset-[-2px] rounded-[16px] animate-spin-slow" style={{
@@ -218,7 +218,7 @@ export default function EscalasMinisteriosAdminPage() {
                             }} />
                           )}
                           <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                            ministriesWithSchedule.has(m.id) ? 'bg-[#1c2128]' : ''
+                            ministriesWithSchedule.has(m.id) ? 'bg-[#1A2540]' : ''
                           }`}>
                             <img
                               src={getMinistryIcon3D(m.slug)}
@@ -284,7 +284,7 @@ export default function EscalasMinisteriosAdminPage() {
                         )}
                         <span className="text-sm font-medium">{a.member?.name || '-'}</span>
                         {a.role_name && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#58a6ff]/15 text-[#58a6ff] font-medium">{a.role_name}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#5EE6C0]/15 text-[#5EE6C0] font-medium">{a.role_name}</span>
                         )}
                       </div>
                     ))}

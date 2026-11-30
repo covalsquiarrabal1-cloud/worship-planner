@@ -99,7 +99,7 @@ export default function CadastroStaffPage() {
                 <p className="text-xs text-[var(--muted-foreground)]">{person.email}</p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#58a6ff] font-semibold">
+                <span className="text-xs text-[#5EE6C0] font-semibold">
                   {person.person_roles?.filter((r: string) => r !== 'Membro').length > 0
                     ? person.person_roles.filter((r: string) => r !== 'Membro').join(', ')
                     : person.ministries.length > 0
@@ -143,7 +143,7 @@ export default function CadastroStaffPage() {
                         <div key={i} className="flex items-center justify-between px-3 py-2.5">
                           <span className="text-xs font-medium">{m.ministry_name}</span>
                           <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                            m.role === 'lider' || m.role === 'ambos' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#58a6ff]/20 text-[#58a6ff]'
+                            m.role === 'lider' || m.role === 'ambos' ? 'bg-amber-500/20 text-amber-400' : 'bg-[#5EE6C0]/20 text-[#5EE6C0]'
                           }`}>
                             {m.role === 'ambos' ? 'Membro + Líder' : m.role === 'lider' ? 'Líder' : 'Membro'}
                           </span>

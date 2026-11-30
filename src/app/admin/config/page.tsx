@@ -36,10 +36,10 @@ export default function ConfigPage() {
       <section className="space-y-4">
         <Link
           href="/admin/funcoes"
-          className="card flex items-center justify-between hover:border-[#58a6ff] transition-colors"
+          className="card flex items-center justify-between hover:border-[#5EE6C0] transition-colors"
         >
           <div className="flex items-center gap-3">
-            <Tag className="w-5 h-5 text-[#58a6ff]" />
+            <Tag className="w-5 h-5 text-[#5EE6C0]" />
             <div>
               <p className="text-sm font-medium">Funções (Cargos)</p>
               <p className="text-xs text-[var(--muted-foreground)]">Pastor, Ministro, Membro...</p>
@@ -130,7 +130,7 @@ function MinistryLeadersEditor() {
       <button
         onClick={syncLeaders}
         disabled={syncing}
-        className="flex items-center gap-2 bg-[#58a6ff] text-white px-4 py-2.5 rounded-xl text-sm font-medium disabled:opacity-50"
+        className="flex items-center gap-2 bg-[#5EE6C0] text-[#0B1220] px-4 py-2.5 rounded-xl text-sm font-medium disabled:opacity-50"
       >
         {syncing ? <Loader2 className="w-4 h-4 animate-spin" /> : '🔄'} Sincronizar com aba Ministérios
       </button>
@@ -142,7 +142,7 @@ function MinistryLeadersEditor() {
               {m.leader_name ? (
                 <>
                   <p className="text-xs text-[var(--muted-foreground)] mt-0.5">👑 {m.leader_name}</p>
-                  {m.leader_email && <p className="text-xs text-[#58a6ff] mt-0.5">{m.leader_email}</p>}
+                  {m.leader_email && <p className="text-xs text-[#5EE6C0] mt-0.5">{m.leader_email}</p>}
                 </>
               ) : (
                 <p className="text-xs text-[var(--muted-foreground)] mt-0.5">Sem líder definido</p>
@@ -223,7 +223,7 @@ function VerseEditor() {
       <button
         onClick={save}
         disabled={saving}
-        className="bg-white text-black font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-gray-100 disabled:opacity-50 flex items-center gap-2"
+        className="bg-[#5EE6C0] text-[#0B1220] font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-[#4CD4AE] disabled:opacity-50 flex items-center gap-2"
       >
         {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar Versículo'}
       </button>
@@ -264,7 +264,7 @@ function PrivacyToggle() {
     <button
       onClick={toggle}
       disabled={saving}
-      className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${enabled ? 'bg-[#58a6ff]' : 'bg-[#30363d]'}`}
+      className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${enabled ? 'bg-[#5EE6C0]' : 'bg-[#25324A]'}`}
     >
       <span className={`absolute top-1 w-5 h-5 rounded-full bg-white transition-transform ${enabled ? 'left-6' : 'left-1'}`} />
     </button>
@@ -436,7 +436,7 @@ function PhotoSettings() {
             <div className="absolute inset-0 bg-black/40" />
           </div>
         ) : (
-          <label className="flex items-center justify-center gap-2 py-6 border-2 border-dashed border-[var(--border)] rounded-xl cursor-pointer hover:border-[#58a6ff] transition-colors">
+          <label className="flex items-center justify-center gap-2 py-6 border-2 border-dashed border-[var(--border)] rounded-xl cursor-pointer hover:border-[#5EE6C0] transition-colors">
             <ImagePlus className="w-5 h-5 text-[var(--muted-foreground)]" />
             <span className="text-sm text-[var(--muted-foreground)]">Selecionar imagem</span>
             <input type="file" accept="image/*" onChange={(e) => handleUpload('escalas_gerais_bg', e)} className="hidden" />

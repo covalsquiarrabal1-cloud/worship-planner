@@ -288,11 +288,11 @@ export default function EscalasGeraisStaffPage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <button onClick={() => setSelectedMinistry(null)} className="p-2 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setSelectedMinistry(null)} className="p-2 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1c2128] border border-[#30363d] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#1A2540] border border-[#25324A] flex items-center justify-center">
               <img src={getMinistryIcon3D(selectedMinistry.slug)} alt={selectedMinistry.name} className="w-7 h-7 object-contain" />
             </div>
             <h2 className="text-lg font-bold">{selectedMinistry.name}</h2>
@@ -301,11 +301,11 @@ export default function EscalasGeraisStaffPage() {
 
         {/* Month nav */}
         <div className="flex items-center justify-between">
-          <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentDate(subMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronLeft className="w-5 h-5" />
           </button>
           <span className="text-base font-semibold capitalize">{format(currentDate, 'MMMM yyyy', { locale: ptBR })}</span>
-          <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1c2128] border border-[#30363d]">
+          <button onClick={() => setCurrentDate(addMonths(currentDate, 1))} className="p-3 rounded-xl bg-[#1A2540] border border-[#25324A]">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
@@ -314,7 +314,7 @@ export default function EscalasGeraisStaffPage() {
         {events.length > 0 && (
           <button
             onClick={exportPDF}
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#1c2128] border border-[#30363d] hover:border-red-400 transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#1A2540] border border-[#25324A] hover:border-red-400 transition-colors"
           >
             <FileDown className="w-5 h-5 text-red-400" />
             <span className="text-sm font-semibold">Exportar PDF</span>
@@ -329,7 +329,7 @@ export default function EscalasGeraisStaffPage() {
             <p className="text-sm">Nenhuma escala para este mês.</p>
           </div>
         ) : displayColumns.length > 0 ? (
-          <div className="card p-0 overflow-x-auto border-2 border-[#30363d] rounded-xl">
+          <div className="card p-0 overflow-x-auto border-2 border-[#25324A] rounded-xl">
             <table className="w-full text-sm border-collapse text-center">
               <thead>
                 <tr className="border-b-2 border-[var(--border)] bg-[var(--accent)]">
@@ -402,7 +402,7 @@ export default function EscalasGeraisStaffPage() {
                       )}
                       <span className="text-sm font-medium">{a.member?.nickname || a.member?.name || '-'}</span>
                       {a.role_name && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#58a6ff]/15 text-[#58a6ff] font-medium">{a.role_name}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#5EE6C0]/15 text-[#5EE6C0] font-medium">{a.role_name}</span>
                       )}
                     </div>
                   ))}
@@ -419,12 +419,12 @@ export default function EscalasGeraisStaffPage() {
               <h3 className="text-sm font-bold flex items-center gap-2">🕐 Momentos</h3>
               <button
                 onClick={exportMomentosPDF}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1c2128] border border-[#30363d] hover:border-red-400 transition-colors text-xs font-semibold"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1A2540] border border-[#25324A] hover:border-red-400 transition-colors text-xs font-semibold"
               >
                 <FileDown className="w-4 h-4 text-red-400" /> PDF Momentos
               </button>
             </div>
-            <div className="card p-0 overflow-x-auto border-2 border-[#30363d] rounded-xl">
+            <div className="card p-0 overflow-x-auto border-2 border-[#25324A] rounded-xl">
               <table className="w-full text-sm border-collapse text-center">
                 <thead>
                   <tr className="border-b-2 border-[var(--border)] bg-[var(--accent)]">
@@ -505,7 +505,7 @@ export default function EscalasGeraisStaffPage() {
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
           </div>
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1c2128] via-[#161b22] to-[#0d1117] border border-[var(--border)] rounded-2xl" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1A2540] via-[#131C2E] to-[#0F1829] border border-[var(--border)] rounded-2xl" />
         )}
 
         <div className="relative z-10 p-6">
@@ -521,7 +521,7 @@ export default function EscalasGeraisStaffPage() {
                     <div className={`relative w-[60px] h-[60px] rounded-[14px] flex items-center justify-center shadow-lg transition-all ${
                       ministriesWithSchedule.has(m.id)
                         ? 'glow-border-green'
-                        : 'bg-[#1c2128]/80 border border-[#30363d]/60 hover:border-[#58a6ff]/50'
+                        : 'bg-[#1A2540]/80 border border-[#25324A]/60 hover:border-[#5EE6C0]/50'
                     }`}>
                       {ministriesWithSchedule.has(m.id) && (
                         <div className="absolute inset-[-2px] rounded-[16px] animate-spin-slow" style={{
@@ -534,7 +534,7 @@ export default function EscalasGeraisStaffPage() {
                         }} />
                       )}
                       <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                        ministriesWithSchedule.has(m.id) ? 'bg-[#1c2128]' : ''
+                        ministriesWithSchedule.has(m.id) ? 'bg-[#1A2540]' : ''
                       }`}>
                         <img
                           src={getMinistryIcon3D(m.slug)}
