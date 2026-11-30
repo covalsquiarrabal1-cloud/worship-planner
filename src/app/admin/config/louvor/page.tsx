@@ -10,6 +10,7 @@ interface ScaleType {
   type: string
   male_vocals: number
   female_vocals: number
+  song_count?: number | null
 }
 
 interface Instrument {
@@ -256,6 +257,7 @@ export default function ConfigLouvorPage() {
                 <div className="flex gap-2 mt-1">
                   <span className="text-xs bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded">{st.male_vocals ?? 1}H</span>
                   <span className="text-xs bg-pink-500/10 text-pink-400 px-2 py-0.5 rounded">{st.female_vocals ?? 2}M</span>
+                  <span className="text-xs bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded">{st.song_count ?? 4} louvores</span>
                 </div>
               </div>
               <div className="flex items-center gap-1">
@@ -360,17 +362,25 @@ function BandPatternForm({ instruments, onClose, onSave, nextOrder }: { instrume
 function ScaleTypeEditForm({ scaleType, onClose, onSave }: { scaleType: ScaleType; onClose: () => void; onSave: () => void }) {
   const [maleVocals, setMaleVocals] = useState(scaleType.male_vocals ?? 1)
   const [femaleVocals, setFemaleVocals] = useState(scaleType.female_vocals ?? 2)
+  const [songCount, setSongCount] = useState(scaleType.song_count ?? 4)
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setSaving(true)
-    await fetch('/api/scale-types', {
+    setError('')
+    const res = await fetch('/api/scale-types', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: scaleType.id, male_vocals: maleVocals, female_vocals: femaleVocals }),
+      body: JSON.stringify({ id: scaleType.id, male_vocals: maleVocals, female_vocals: femaleVocals, song_count: songCount }),
     })
     setSaving(false)
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      setError(data.error || 'Erro ao salvar')
+      return
+    }
     onSave()
   }
 
@@ -388,6 +398,11 @@ function ScaleTypeEditForm({ scaleType, onClose, onSave }: { scaleType: ScaleTyp
             <input type="number" min={0} max={5} value={femaleVocals} onChange={(e) => setFemaleVocals(Number(e.target.value))} />
           </div>
         </div>
+        <div>
+          <label className="text-xs text-[var(--muted-foreground)]">Quantidade de Louvores (padrão do repertório)</label>
+          <input type="number" min={1} max={10} value={songCount} onChange={(e) => setSongCount(Number(e.target.value))} />
+        </div>
+        {error && <p className="text-xs text-red-400">{error}</p>}
         <div className="flex gap-2">
           <button type="submit" disabled={saving} className="px-4 py-2 bg-white text-black rounded-lg text-sm font-medium disabled:opacity-50">{saving ? 'Salvando...' : 'Salvar'}</button>
           <button type="button" onClick={onClose} className="px-4 py-2 text-[var(--muted-foreground)] text-sm">Cancelar</button>

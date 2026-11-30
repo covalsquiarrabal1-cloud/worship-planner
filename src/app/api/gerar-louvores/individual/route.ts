@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supabase/server'
+import { chooseWorshipOrder, fitVocalPattern, getSongCount } from '@/lib/song-plan'
+import { buildRotationRepertoire, countRotationEvents, getRotationStart, isCeiaEvent, loadRotationSources, rotationKey, type RotationSong } from '@/lib/song-rotation'
 
 interface SetlistItem {
   id: string
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
     .from('schedule_events')
     .select(`
       id, event_date, day_of_week,
-      scale_type:scale_types(name),
+      scale_type:scale_types(*),
       assignments:schedule_assignments(
         role,
         member:members(id, name, gender, is_leader, is_back)
@@ -81,11 +83,23 @@ export async function POST(request: Request) {
     }
   }
 
-  // Delete existing songs for this event
-  await serviceClient.from('songs').delete().eq('event_id', event_id)
-
   // Generate songs
   const scaleName = event.scale_type?.name || 'CELEBRAÇÃO'
+
+  // Next past repertoire of this celebration type (oldest first, cycling), loaded before deleting anything
+  const rotationStart = await getRotationStart(serviceClient, startDate)
+  let rotationSource: RotationSong[] | null = null
+  if (event.event_date >= rotationStart) {
+    const key = rotationKey(scaleName, event.event_date)
+    const sources = (await loadRotationSources(serviceClient, rotationStart)).get(key)
+    if (sources?.length) {
+      const rotationIndex = (await countRotationEvents(serviceClient, rotationStart, event.event_date)).get(key) || 0
+      rotationSource = sources[rotationIndex % sources.length]
+    }
+  }
+
+  // Delete existing songs for this event
+  await serviceClient.from('songs').delete().eq('event_id', event_id)
   const vocals = event.assignments.filter((a: any) => a.role.startsWith('vocal_') && a.member)
 
   if (vocals.length === 0) {
@@ -104,22 +118,34 @@ export async function POST(request: Request) {
   // Determine celebration type filter
   const celebrationFilter = getCelebrationFilter(scaleName)
 
-  // Determine if it's a CEIA event
-  const isCeia = scaleName.toUpperCase().includes('CEIA')
+  // Determine if it's a CEIA event (first Sunday of the month is always Ceia)
+  const isCeia = isCeiaEvent(scaleName, event.event_date)
+
+  // Number of songs configured for this celebration type (default 4)
+  const songCount = getSongCount(event.scale_type)
 
   // Choose worship type order
-  const worshipOrder = chooseWorshipOrder(isCeia)
+  const worshipOrder = chooseWorshipOrder(isCeia, songCount)
 
   // Plan vocal type distribution
   const numMales = maleVocals.length
   const numFemales = femaleVocals.length
-  const desiredVocalTypes = planVocalTypeDistribution(numMales, numFemales, true)
+  const desiredVocalTypes = fitVocalPattern(planVocalTypeDistribution(numMales, numFemales, true), songCount)
 
-  // Pick 4 songs
+  // Pick songCount songs
   const pickedSongs: { song: SetlistItem; ministers: string }[] = []
   const usedInThisEvent = new Set<string>()
 
-  for (let i = 0; i < 4; i++) {
+  // Repeat the past repertoire when there is one; the random picker below only fills missing positions
+  if (rotationSource) {
+    const repeated = buildRotationRepertoire(rotationSource, setlist, songCount, isCeia, s => usedSongTitles.has(s.title.toUpperCase()))
+    for (const song of repeated) {
+      pickedSongs.push({ song, ministers: '' })
+      usedInThisEvent.add(song.id)
+    }
+  }
+
+  for (let i = pickedSongs.length; i < songCount; i++) {
     const requiredWorshipType = worshipOrder[i]
     const preferredVocalType = desiredVocalTypes[i]
 
@@ -164,14 +190,10 @@ export async function POST(request: Request) {
 
     if (candidates.length === 0) continue
 
-    // Thematic coherence
+    // Thematic coherence: each even-numbered song follows the previous one's theme
     let chosen: SetlistItem
-    if (i === 1 && pickedSongs.length > 0) {
-      const prev = pickedSongs[0].song
-      const thematic = candidates.filter(s => s.description === prev.description)
-      chosen = thematic.length > 0 ? thematic[Math.floor(Math.random() * thematic.length)] : candidates[Math.floor(Math.random() * candidates.length)]
-    } else if (i === 3 && pickedSongs.length >= 3) {
-      const prev = pickedSongs[2].song
+    if (i % 2 === 1 && pickedSongs.length > 0) {
+      const prev = pickedSongs[pickedSongs.length - 1].song
       const thematic = candidates.filter(s => s.description === prev.description)
       chosen = thematic.length > 0 ? thematic[Math.floor(Math.random() * thematic.length)] : candidates[Math.floor(Math.random() * candidates.length)]
     } else {
@@ -232,23 +254,6 @@ function isVocalCompatible(vocalType: string | null, males: any[], females: any[
   if (vt === 'FEMININO') return females.length > 0
   if (vt === 'FEMININO 2 VOCAIS') return females.length >= 2
   return true
-}
-
-function chooseWorshipOrder(isCeia: boolean): string[] {
-  if (isCeia) {
-    const options = [
-      ['CELEBRAÇÃO', 'CELEBRAÇÃO', 'DECLARAÇÃO', 'CEIA'],
-      ['CELEBRAÇÃO', 'DECLARAÇÃO', 'DECLARAÇÃO', 'CEIA'],
-      ['CELEBRAÇÃO', 'DECLARAÇÃO', 'ADORAÇÃO', 'CEIA'],
-    ]
-    return options[Math.floor(Math.random() * options.length)]
-  }
-  const options = [
-    ['CELEBRAÇÃO', 'CELEBRAÇÃO', 'DECLARAÇÃO', 'ADORAÇÃO'],
-    ['CELEBRAÇÃO', 'DECLARAÇÃO', 'DECLARAÇÃO', 'ADORAÇÃO'],
-    ['CELEBRAÇÃO', 'DECLARAÇÃO', 'ADORAÇÃO', 'ADORAÇÃO'],
-  ]
-  return options[Math.floor(Math.random() * options.length)]
 }
 
 function planVocalTypeDistribution(numMales: number, numFemales: number, allowDuet: boolean): string[] {
@@ -343,7 +348,7 @@ function assignAllMinisters(
       continue
     }
 
-    if (i === 3) {
+    if (i === songs.length - 1) {
       const leaderBack = eligible.filter(v => v.id === leader?.id || v.id === back?.id)
       if (leaderBack.length > 0) {
         const minLeaderBack = Math.min(...leaderBack.map((v: any) => assignCount[v.id] || 0))
