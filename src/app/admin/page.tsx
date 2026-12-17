@@ -95,7 +95,7 @@ export default function AdminPage() {
   const year = currentDate.getFullYear()
 
   useEffect(() => {
-    loadEvents()
+    loadEvents(true)
     loadMembers()
     loadScaleTypes()
     try {
@@ -111,8 +111,8 @@ export default function AdminPage() {
     }
   }, [month, year])
 
-  async function loadEvents() {
-    setLoading(true)
+  async function loadEvents(showSpinner = false) {
+    if (showSpinner) setLoading(true)
     const start = format(startOfMonth(currentDate), 'yyyy-MM-dd')
     const end = format(endOfMonth(currentDate), 'yyyy-MM-dd')
 

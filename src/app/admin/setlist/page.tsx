@@ -35,10 +35,10 @@ export default function SetlistPage() {
   const [newItem, setNewItem] = useState({ title: '', version: '', celebration_type: '', vocal_type: '', worship_type: '', description: '', key: '', status: 'ON' })
   const [saving, setSaving] = useState(false)
 
-  useEffect(() => { loadSetlist() }, [])
+  useEffect(() => { loadSetlist(true) }, [])
 
-  async function loadSetlist() {
-    setLoading(true)
+  async function loadSetlist(showSpinner = false) {
+    if (showSpinner) setLoading(true)
     const res = await fetch('/api/setlist')
     if (res.ok) {
       const data = await res.json()

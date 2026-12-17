@@ -51,11 +51,11 @@ export default function AdminMusicasPage() {
   const [generatingEvent, setGeneratingEvent] = useState<string | null>(null)
 
   useEffect(() => {
-    loadData()
+    loadData(true)
   }, [currentDate])
 
-  async function loadData() {
-    setLoading(true)
+  async function loadData(showSpinner = false) {
+    if (showSpinner) setLoading(true)
     const start = format(startOfMonth(currentDate), 'yyyy-MM-dd')
     const end = format(endOfMonth(currentDate), 'yyyy-MM-dd')
 

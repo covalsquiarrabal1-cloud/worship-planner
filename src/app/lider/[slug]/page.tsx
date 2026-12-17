@@ -43,10 +43,10 @@ export default function LiderMinistryPage() {
   const month = currentDate.getMonth() + 1
   const year = currentDate.getFullYear()
 
-  useEffect(() => { loadData() }, [currentDate])
+  useEffect(() => { loadData(true) }, [currentDate])
 
-  async function loadData() {
-    setLoading(true)
+  async function loadData(showSpinner = false) {
+    if (showSpinner) setLoading(true)
     const start = format(startOfMonth(currentDate), 'yyyy-MM-dd')
     const end = format(endOfMonth(currentDate), 'yyyy-MM-dd')
 
